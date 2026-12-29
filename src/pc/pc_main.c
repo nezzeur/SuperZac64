@@ -141,10 +141,15 @@ void game_exit(void) {
 static void em_main_loop(void) {
 }
 
-static void request_anim_frame(void (*func)(double time)) {
-    EM_ASM(requestAnimationFrame(function(time) {
-        dynCall("vd", $0, [time]);
-    }), func);
+static void on_anim_frame(double time);
+
+static EM_BOOL on_anim_frame_callback(double time, UNUSED void *user_data) {
+    on_anim_frame(time);
+    return EM_FALSE;
+}
+
+static void request_anim_frame(void) {
+    emscripten_request_animation_frame(on_anim_frame_callback, NULL);
 }
 
 static void on_anim_frame(double time) {
@@ -167,7 +172,7 @@ static void on_anim_frame(double time) {
     }
 
     if (inited) // only continue if the init flag is still set
-        request_anim_frame(on_anim_frame);
+        request_anim_frame();
 }
 #endif
 
@@ -255,7 +260,7 @@ void main_func(void) {
 
 #ifdef TARGET_WEB
     emscripten_set_main_loop(em_main_loop, 0, 0);
-    request_anim_frame(on_anim_frame);
+    request_anim_frame();
 #else
     while (true) {
         wm_api->main_loop(produce_one_frame);
