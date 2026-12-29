@@ -51,7 +51,8 @@ Gfx *geo_zac_capture_part(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
 }
 
 // Transforms from the bind pose to the space of the root matrix.
-static void zac_compute_skin_matrices(f32 skin[ZAC_PARTS][4][3], Mat4 root) {
+void zac_compute_skin_matrices(f32 (*skin)[4][3], const f32 (*invBind)[4][3], Mat4 *partMatrices,
+                               s32 numParts, Mat4 root) {
     f32 scaleSq[3]; // per axis, since squishing scales them differently
     f32 rel[4][3];
     s32 p, i, j, k;
@@ -60,12 +61,12 @@ static void zac_compute_skin_matrices(f32 skin[ZAC_PARTS][4][3], Mat4 root) {
         scaleSq[j] = root[j][0] * root[j][0] + root[j][1] * root[j][1] + root[j][2] * root[j][2];
     }
 
-    for (p = 0; p < ZAC_PARTS; p++) {
+    for (p = 0; p < numParts; p++) {
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 3; j++) {
                 rel[i][j] = 0.0f;
                 for (k = 0; k < 3; k++) {
-                    f32 value = sPartMatrices[p][i][k] - (i == 3 ? root[3][k] : 0.0f);
+                    f32 value = partMatrices[p][i][k] - (i == 3 ? root[3][k] : 0.0f);
                     rel[i][j] += value * root[j][k] / scaleSq[j];
                 }
             }
@@ -74,7 +75,7 @@ static void zac_compute_skin_matrices(f32 skin[ZAC_PARTS][4][3], Mat4 root) {
             for (j = 0; j < 3; j++) {
                 skin[p][i][j] = (i == 3) ? rel[3][j] : 0.0f;
                 for (k = 0; k < 3; k++) {
-                    skin[p][i][j] += sZacInvBind[p][i][k] * rel[k][j];
+                    skin[p][i][j] += invBind[p][i][k] * rel[k][j];
                 }
             }
         }
@@ -223,7 +224,7 @@ Gfx *geo_zac_render(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
     layer = (bodyState->modelState & MODEL_STATE_NOISE_ALPHA) ? LAYER_TRANSPARENT : LAYER_OPAQUE;
     asGenerated->fnNode.node.flags = (asGenerated->fnNode.node.flags & 0xFF) | (layer << 8);
 
-    zac_compute_skin_matrices(skin, *mtx);
+    zac_compute_skin_matrices(skin, sZacInvBind, sPartMatrices, ZAC_PARTS, *mtx);
     mtxf_identity(identity);
     return zac_draw(skin, identity, (bodyState->modelState & MODEL_STATE_METAL) != 0);
 }

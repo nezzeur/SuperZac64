@@ -5,6 +5,8 @@
 #include "make_const_nonconst.h"
 
 #include "common1.h"
+#include "game/zac_model.h"
+
 #include "group10.h"
 
 #include "bird/geo.inc.c"

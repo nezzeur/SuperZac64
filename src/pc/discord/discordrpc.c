@@ -176,7 +176,7 @@ static void set_details(void) {
 
             convertstring(&courseName[3], stage);
         } else {
-            strcpy(stage, "Peach's Castle");
+            strcpy(stage, "Zaquette's Castle");
         }
 
         lastCourseNum = gCurrCourseNum;

@@ -266,7 +266,7 @@ Komm mich doch einmal\n\
 im Schloss besuchen!\n\
 Der Kuchen steht bereit!\n\
 In Freundschaft\n\
-Toadstool"))
+Zaquette"))
 
 DEFINE_DIALOG(DIALOG_021, 1, 5, 95, 200, _("\
 Na, wen haben wir denn\n\
@@ -394,7 +394,7 @@ Lakitu-Film AG versorgt\n\
 Euch ständig mit den\n\
 neuesten Informationen.\n\
 Zac hat gerade\n\
-Prinzessin Toadstools\n\
+Prinzessin Zaquettes\n\
 Schloss erreicht und\n\
 macht sich auf die Suche\n\
 nach den Power-Sternen.\n\
@@ -864,7 +864,7 @@ Du ja einen Abfluß!!!"))
 
 DEFINE_DIALOG(DIALOG_066, 1, 5, 30, 200, _("\
 Hallo Zac, ich bin's,\n\
-Peach! Paß auf Dich auf!\n\
+Zaquette! Paß auf Dich auf!\n\
 Bowser wird versuchen,\n\
 Dich mit seinem Feueratem\n\
 zu versengen.\n\

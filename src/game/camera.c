@@ -7490,10 +7490,11 @@ BAD_RETURN(s32) cutscene_ending_kiss_here_we_go(struct Camera *c) {
  */
 BAD_RETURN(s32) cutscene_ending_kiss(struct Camera *c) {
     cutscene_event(cutscene_ending_kiss_closeup, c, 0, 0);
+    // Earlier than for Mario, because Zac shrinks out of the closeup after the kiss.
 #ifdef VERSION_EU
-    cutscene_event(cutscene_ending_kiss_here_we_go, c, 185, -1);
+    cutscene_event(cutscene_ending_kiss_here_we_go, c, 120, -1);
 #else
-    cutscene_event(cutscene_ending_kiss_here_we_go, c, 155, -1);
+    cutscene_event(cutscene_ending_kiss_here_we_go, c, 90, -1);
 #endif
     player2_rotate_cam(c, -0x800, 0x2000, -0x2000, 0x2000);
 }

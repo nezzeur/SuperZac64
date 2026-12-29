@@ -2284,8 +2284,33 @@ static u8 sMarioBlinkOverride[20] = {
     MARIO_EYES_HALF_CLOSED, MARIO_EYES_HALF_CLOSED, MARIO_EYES_CLOSED, MARIO_EYES_CLOSED,
 };
 
+// Zac is shorter than Mario, so he stretches up to reach the lips of the princess.
+static void zac_stretch_for_kiss(struct MarioState *m) {
+    struct GraphNodeObject *gfx = &m->marioObj->header.gfx;
+    f32 stretch = 1.0f;
+
+    if (m->actionTimer < 45) {
+        stretch = m->actionTimer / 45.0f;
+    } else if (m->actionTimer > 105) {
+        stretch = (135 - m->actionTimer) / 30.0f;
+    }
+
+    if (stretch <= 0.0f) {
+        m->squishTimer = 0;
+        gfx->pos[2] = m->pos[2];
+        return;
+    }
+
+    stretch = stretch * stretch * (3.0f - 2.0f * stretch);
+    m->squishTimer = 0xFF; // keep the scale set here
+    vec3f_set(gfx->scale, 1.0f - 0.16f * stretch, 1.0f + 0.46f * stretch, 1.0f - 0.16f * stretch);
+    gfx->pos[2] = m->pos[2] - 33.0f * stretch;
+}
+
 static void end_peach_cutscene_kiss_from_peach(struct MarioState *m) {
     sEndPeachAnimation = 10;
+
+    zac_stretch_for_kiss(m);
 
     if (m->actionTimer >= 90) {
         m->marioBodyState->eyeState =

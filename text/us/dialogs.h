@@ -280,7 +280,7 @@ Please come to the\n\
 castle. I've baked\n\
 a cake for you.\n\
 Yours truly--\n\
-Princess Toadstool"))
+Princess Zaquette"))
 
 DEFINE_DIALOG(DIALOG_021, 1, 5, 95, 200, _("\
 Welcome.\n\
@@ -389,7 +389,7 @@ press [Z] to land."))
 
 DEFINE_DIALOG(DIALOG_033, 1, 6, 30, 200, _("\
 Ciao! You've reached\n\
-Princess Toadstool's\n\
+Princess Zaquette's\n\
 castle via a warp pipe.\n\
 Using the controller is a\n\
 piece of cake. Press [A] to\n\
@@ -839,7 +839,7 @@ can't open doors that\n\
 are underwater."))
 
 DEFINE_DIALOG(DIALOG_066, 1, 5, 30, 200, _("\
-Zac, it's Peach!\n\
+Zac, it's Zaquette!\n\
 Please be careful! Bowser\n\
 is so wicked! He will try\n\
 to burn you with his\n\
@@ -866,7 +866,7 @@ fate is in your hands."))
 
 DEFINE_DIALOG(DIALOG_067, 1, 5, 30, 200, _("\
 Tough luck, Zac!\n\
-Princess Toadstool isn't\n\
+Princess Zaquette isn't\n\
 here...Gwa ha ha!! Go\n\
 ahead--just try to grab\n\
 me by the tail!\n\
@@ -1077,7 +1077,7 @@ you'll have to find it in\n\
 the course where you\n\
 lost it.\n\
 Oh, boy, it's not looking\n\
-good for Peach. She's\n\
+good for Zaquette. She's\n\
 still trapped somewhere\n\
 inside the walls.\n\
 Please, Zac, you have\n\
@@ -1434,7 +1434,7 @@ careless. This is not as I\n\
 had planned...but I still\n\
 hold the power of the\n\
 Stars, and I still have\n\
-Peach.\n\
+Zaquette.\n\
 Bwa ha ha! You'll get no\n\
 more Stars from me! I'm\n\
 not finished with you yet,\n\
@@ -1827,7 +1827,7 @@ automatically.\n\
 
 DEFINE_DIALOG(DIALOG_149, 1, 3, 30, 200, _("\
 Welcome to\n\
-Princess Toadstool's\n\
+Princess Zaquette's\n\
 secret slide!\n\
 There's a Star hidden\n\
 here that Bowser couldn't\n\
@@ -2074,7 +2074,7 @@ so come back later.\n\
 //--Koopa the Quick"))
 
 DEFINE_DIALOG(DIALOG_167, 1, 4, 30, 200, _("\
-Princess Toadstool's\n\
+Princess Zaquette's\n\
 castle is just ahead.\n\
 \n\
 \n\

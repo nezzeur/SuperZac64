@@ -13,7 +13,6 @@ extern const struct Animation *const birds_seg5_anims_050009E8[];
 
 // peach
 extern const GeoLayout peach_geo_000098[];
-extern const GeoLayout peach_geo_000254[];
 extern const GeoLayout peach_geo[];
 extern const Gfx peach_seg5_dl_05005648[];
 extern const Gfx peach_seg5_dl_05005750[];

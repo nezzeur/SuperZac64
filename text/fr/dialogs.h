@@ -307,7 +307,7 @@ Viens vite au château,\n\
 je t'ai préparé un\n\
 délicieux gâteau...\n\
 A bientôt,\n\
-Princesse Toadstool."))
+Princesse Zaquette."))
 
 DEFINE_DIALOG(DIALOG_021, 1, 4, 95, 200, _("\
 Bienvenue l'ami!\n\
@@ -953,11 +953,11 @@ pour lancer Bowser.\n\
 Bonne chance, Zac!\n\
 Tu en auras besoin...\n\
 \n\
-// ---Peach---"))
+// ---Zaquette---"))
 
 DEFINE_DIALOG(DIALOG_067, 1, 3, 30, 200, _("\
 HA HA! Dommage pour toi,\n\
-Zac! La P'tite Peach\n\
+Zac! La P'tite Zaquette\n\
 n'est pas là...\n\
 Mais si tu veux un gros\n\
 bisou, on peut toujours\n\
@@ -1187,7 +1187,7 @@ Sans casquette, tes\n\
 ennemis pourront te faire\n\
 beaucoup plus de dégâts!\n\
 \n\
-La princesse Peach a\n\
+La princesse Zaquette a\n\
 de sérieux ennuis...\n\
 Elle est enfermée dans un\n\
 des murs du château.\n\
@@ -1306,7 +1306,7 @@ vais faire frire ta\n\
 vieille moustache!\n\
 Malgré tes étoiles de\n\
 puissance, tu n'arriveras\n\
-jamais à sauver Peach et\n\
+jamais à sauver Zaquette et\n\
 ses amis...\n\
 Allez... En garde!\n\
 BWA HA HA HA HA HA HA!"))
@@ -1574,7 +1574,7 @@ DEFINE_DIALOG(DIALOG_119, 1, 5, 30, 200, _("\
 Grrrrr! Tu m'as surpris...\n\
 Je t'ai sous-estimé!\n\
 Petit mais costaud, hein?\n\
-Mais Peach est toujours\n\
+Mais Zaquette est toujours\n\
 ma prisonnière! Ha Ha!\n\
 Ne t'inquiète pas, on se\n\
 reverra! Et la prochaine\n\
@@ -1590,7 +1590,7 @@ Je dormais! Tu as triché!\n\
 La prochaine fois, je te\n\
 mangerai les oreilles!\n\
 Si tu veux revoir ta\n\
-p'tite Peach, rejoins-moi\n\
+p'tite Zaquette, rejoins-moi\n\
 en haut de la tour...\n\
 Allez, à la prochaine!\n\
 GWA HA HA HA HA HA HA!\n\
@@ -1899,7 +1899,7 @@ Vous pouvez désormais\n\
 ouvrir certaines portes!\n\
 Essayez celle de la\n\
 chambre de la Princesse\n\
-Peach, en haut à droite\n\
+Zaquette, en haut à droite\n\
 dans le hall d'entrée...\n\
 Essayez aussi celle menant\n\
 au tableau de la\n\
@@ -2028,7 +2028,7 @@ Alors, attention!\n\
 
 DEFINE_DIALOG(DIALOG_149, 1, 5, 30, 200, _("\
 Voici la Glissade Secrète\n\
-de la Princesse Peach!\n\
+de la Princesse Zaquette!\n\
 Vous y trouverez une\n\
 étoile secrète que Bowser\n\
 n'a pas pu voler...\n\
@@ -2186,7 +2186,7 @@ fois? Il n'abandonne\n\
 jamais ce gros reptile...\n\
 Tu as récupéré toutes les\n\
 étoiles? Tu as sauvé la\n\
-Princesse Peach?\n\
+Princesse Zaquette?\n\
 T'es amoureux, non?\n\
 Tiens...\n\
 J'ai une lettre pour toi...\n\
