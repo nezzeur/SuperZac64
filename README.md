@@ -34,7 +34,15 @@ Les touches se changent dans le menu Options du jeu. Sur un clavier QWERTY, les 
 
 Il faut **ta propre ROM** de Super Mario 64. Elle n'est pas fournie ici et ne doit jamais être envoyée sur ce dépôt.
 
-1. Installe les outils (Debian, Ubuntu, Mint) :
+1. Installe les outils.
+
+   Arch, Manjaro, EndeavourOS :
+
+   ```bash
+   sudo pacman -Syu --needed base-devel git python glew sdl2-compat
+   ```
+
+   Debian, Ubuntu, Mint :
 
    ```bash
    sudo apt install build-essential git python3 libglew-dev libsdl2-dev
@@ -43,7 +51,7 @@ Il faut **ta propre ROM** de Super Mario 64. Elle n'est pas fournie ici et ne do
 2. Récupère le projet :
 
    ```bash
-   git clone https://github.com/nezzeur/SuperZac64.git
+   git clone -b main https://github.com/nezzeur/SuperZac64.git
    ```
 
    ```bash
