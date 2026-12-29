@@ -61,7 +61,7 @@ helfen. Sprich mit uns,\n\
 wann immer Du möchtest."))
 
 DEFINE_DIALOG(DIALOG_003, 1, 5, 95, 200, _("\
-Herzlichen Dank, Mario!\n\
+Herzlichen Dank, Zac!\n\
 Du hast es diesem\n\
 Tyrannen gezeigt. Aber\n\
 Dein Kampf hat gerade\n\
@@ -89,7 +89,7 @@ sind für Dich präpariert.\n\
 Guten Flug!!!"))
 
 DEFINE_DIALOG(DIALOG_005, 1, 4, 30, 200, _("\
-Hey Mario! Stimmt es,\n\
+Hey Zac! Stimmt es,\n\
 daß Du König Bob-Omb\n\
 während eines harten\n\
 Kampfes besiegt hast?\n\
@@ -261,7 +261,7 @@ Vorsicht, die Fliesen\n\
 sind frisch gebohnert!"))
 
 DEFINE_DIALOG(DIALOG_020, 1, 6, 95, 150, _("\
-Lieber Mario!\n\
+Lieber Zac!\n\
 Komm mich doch einmal\n\
 im Schloss besuchen!\n\
 Der Kuchen steht bereit!\n\
@@ -393,7 +393,7 @@ des Actionkinos! Die\n\
 Lakitu-Film AG versorgt\n\
 Euch ständig mit den\n\
 neuesten Informationen.\n\
-Mario hat gerade\n\
+Zac hat gerade\n\
 Prinzessin Toadstools\n\
 Schloss erreicht und\n\
 macht sich auf die Suche\n\
@@ -422,14 +422,14 @@ die Kamera mit dem\n\
 Analog-Stick zu bewegen.\n\
 Normalerweise sorgt ein\n\
 Angestellter der Lakitu\n\
-AG dafür, daß Du Mario\n\
+AG dafür, daß Du Zac\n\
 siehst. Das ist die\n\
 Standardeinstellung.\n\
 Diese Kamera steuerst Du\n\
 mit den [C]-Knöpfen.\n\
 Drückst Du die [R]-Taste,\n\
 wechselst Du zwischen\n\
-Lakitus und Marios\n\
+Lakitus und Zacs\n\
 Sicht hin und her. Drücke\n\
 |, um den Zoom oder\n\
 das Weitwinkelobjektiv zu\n\
@@ -447,7 +447,7 @@ Drücke ^ und genieße die\n\
 Aussicht. Vielleicht\n\
 entdeckst Du Geheimnisse\n\
 Deiner Umgebung.\n\
-Drücke [R], um zu Marios\n\
+Drücke [R], um zu Zacs\n\
 Kamera zu wechseln. Sie\n\
 bleibt ständig hinter ihm.\n\
 Mit dieser Taste schaltest\n\
@@ -510,14 +510,14 @@ Dieser Steg ist ziemlich\n\
 schmal. Du solltest Dich\n\
 sehr langsam bewegen.\n\
 Überschreitest Du eine\n\
-Kante, fällt Mario nicht\n\
+Kante, fällt Zac nicht\n\
 in die Tiefe, sondern er\n\
 klammert sich daran fest.\n\
 Möchtest Du wieder nach\n\
 oben klettern, drücke\n\
 den Analog-Stick in\n\
-Marios Blickrichtung.\n\
-Mario läßt die Kante los,\n\
+Zacs Blickrichtung.\n\
+Zac läßt die Kante los,\n\
 wenn Du den Analog-Stick\n\
 in Richtung seines Rückens\n\
 bewegst oder [Z] drückst.\n\
@@ -529,7 +529,7 @@ beherzten Sprung mit dem\n\
 DEFINE_DIALOG(DIALOG_043, 1, 4, 30, 200, _("\
 Wenn Du springst und den\n\
 [A]-Knopf gedrückt hältst,\n\
-klammert sich Mario an\n\
+klammert sich Zac an\n\
 Objekte über ihm.\n\
 Auf diese Weise kannst\n\
 Du Dich auch von der\n\
@@ -559,7 +559,7 @@ Schatten, um Dich zu\n\
 orientieren."))
 
 DEFINE_DIALOG(DIALOG_045, 1, 6, 95, 200, _("\
-Hey, Mann, Mario! Mir\n\
+Hey, Mann, Zac! Mir\n\
 geht die Puste aus.\n\
 Du ißt zuviel Pasta!\n\
 Bitte, laß los, ich muß\n\
@@ -690,7 +690,7 @@ beschleunigen und nach\n\
 hinten, um zu bremsen."))
 
 DEFINE_DIALOG(DIALOG_055, 1, 5, 30, 200, _("\
-Hihi, hallo Mario!\n\
+Hihi, hallo Zac!\n\
 Du siehst aus, als\n\
 wolltest Du mich gerade\n\
 fragen, ob wir ein\n\
@@ -736,7 +736,7 @@ fürchterliche Tragödie!!!"))
 
 DEFINE_DIALOG(DIALOG_058, 1, 5, 30, 200, _("\
 Das ist doch...\n\
-Mensch, Mario, Du hast\n\
+Mensch, Zac, Du hast\n\
 mein Baby gefunden!!!\n\
 Wie kann ich Dir dafür\n\
 danken?\n\
@@ -863,7 +863,7 @@ Aber vielleicht findest\n\
 Du ja einen Abfluß!!!"))
 
 DEFINE_DIALOG(DIALOG_066, 1, 5, 30, 200, _("\
-Hallo Mario, ich bin's,\n\
+Hallo Zac, ich bin's,\n\
 Peach! Paß auf Dich auf!\n\
 Bowser wird versuchen,\n\
 Dich mit seinem Feueratem\n\
@@ -890,7 +890,7 @@ zu schleudern.\n\
 Viel Glück!!!"))
 
 DEFINE_DIALOG(DIALOG_067, 1, 5, 30, 200, _("\
-Tja, Mario, Pech gehabt!\n\
+Tja, Zac, Pech gehabt!\n\
 Die Prinzessin ist nicht\n\
 hier und wird es auch so\n\
 bald nicht sein...\n\
@@ -914,7 +914,7 @@ bewahre Ruhe, denn Du\n\
 verlierst nicht die\n\
 gesamte Energie auf\n\
 einmal. Außerdem kannst\n\
-Du den qualmenden Mario\n\
+Du den qualmenden Zac\n\
 während seines Höhenflugs\n\
 immer noch steuern!"))
 
@@ -1000,7 +1000,7 @@ damit sie ihr Geheimnis\n\
 preisgeben!"))
 
 DEFINE_DIALOG(DIALOG_075, 1, 5, 30, 200, _("\
-Hilfe, Mario! Mein Schloss\n\
+Hilfe, Zac! Mein Schloss\n\
 befindet sich in großer\n\
 Gefahr. Ich weiß, daß der\n\
 widerliche Bowser seine\n\
@@ -1032,7 +1032,7 @@ Wir zählen auf Dich!\n\
 Viel Glück!!!"))
 
 DEFINE_DIALOG(DIALOG_076, 1, 4, 30, 200, _("\
-Hallo Mario! Du hast\n\
+Hallo Zac! Du hast\n\
 bereits einiges zur\n\
 Rettung des Schlosses\n\
 getan.\n\
@@ -1203,7 +1203,7 @@ können sie besser\n\
 gebrauchen als Du."))
 
 DEFINE_DIALOG(DIALOG_093, 1, 4, 30, 200, _("\
-Mario, wie schön Dich zu\n\
+Zac, wie schön Dich zu\n\
 sehen! Ich dachte gerade\n\
 an eine Grillparty - schon\n\
 bist Du da.\n\
@@ -1559,7 +1559,7 @@ und nach hinten, um zu\n\
 steigen!"))
 
 DEFINE_DIALOG(DIALOG_132, 1, 3, 30, 200, _("\
-Tsetsetse...Mario!\n\
+Tsetsetse...Zac!\n\
 Du versuchst doch nicht\n\
 etwa, mich zu betrügen?\n\
 Abkürzungen sind nicht\n\
@@ -1851,7 +1851,7 @@ findest Du sie in\n\
 derselben Welt wieder."))
 
 DEFINE_DIALOG(DIALOG_155, 1, 3, 30, 200, _("\
-Hi, Mario! Ich erzähle\n\
+Hi, Zac! Ich erzähle\n\
 Dir einige Geheimnisse\n\
 des Schlosses:\n\
 Es heißt, daß der Spiegel\n\
@@ -1920,11 +1920,11 @@ Drücke im Rennen den\n\
 [B]-Knopf, um einen\n\
 Hechtsprung zu machen.\n\
 Mit dem [A]- oder [B]-Knopf\n\
-kommt Mario auf die Füße\n\
+kommt Zac auf die Füße\n\
 zurück."))
 
 DEFINE_DIALOG(DIALOG_161, 1, 5, 30, 200, _("\
-Hey... Mario!!! Seit\n\
+Hey... Zac!!! Seit\n\
 unserem letzten Abenteuer\n\
 ist viel Zeit vergangen.\n\
 Ich freue mich, Dich\n\
@@ -1948,7 +1948,7 @@ Nun habe ich noch eine\n\
 ganz spezielle Nachricht\n\
 für Dich:\n\
 Danke, daß Du SUPER\n\
-MARIO 64 gespielt hast.\n\
+ZAC 64 gespielt hast.\n\
 Du hast jetzt alle Sterne\n\
 gefunden und damit das\n\
 Spiel beendet. Aber wir\n\
@@ -1963,7 +1963,7 @@ Es könnte sein, daß Du\n\
 dabei neue Entdeckungen\n\
 machst, die Dir bis jetzt\n\
 verborgen geblieben sind.\n\
-Das Super Mario 64 Team"))
+Das Super Zac 64 Team"))
 
 DEFINE_DIALOG(DIALOG_162, 1, 4, 30, 200, _("\
 Nein, nein, nein! Nicht\n\
@@ -1998,7 +1998,7 @@ Bis zum nächsten Mal.\n\
 Ich komme wieder..."))
 
 DEFINE_DIALOG(DIALOG_164, 1, 6, 30, 200, _("\
-Hi! Wie geht's, Mario?\n\
+Hi! Wie geht's, Zac?\n\
 Ich bin zwar etwas außer\n\
 Übung, aber ein Rennen\n\
 gegen den Schlidderkönig\n\
@@ -2035,7 +2035,7 @@ zu springen.\n\
 Schläge kannst Du mit\n\
 dem [B]-Knopf ausführen.\n\
 Drückst Du den [Z]-Knopf,\n\
-duckt sich Mario.\n\
+duckt sich Zac.\n\
 Schilder kannst Du mit\n\
 dem [A]- oder [B]-Knopf\n\
 lesen, wenn Du direkt\n\

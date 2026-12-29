@@ -83,7 +83,7 @@ parler à chaque fois que\n\
 tu en as envie!"))
 
 DEFINE_DIALOG(DIALOG_003, 1, 5, 95, 200, _("\
-Merci beaucoup Mario!\n\
+Merci beaucoup Zac!\n\
 Tu as éclaté le vilain Roi\n\
 Bob-omb comme une vieille\n\
 figue! Mais tout ceci\n\
@@ -118,7 +118,7 @@ préparer tous les canons\n\
 de ce niveau. Bon voyage!"))
 
 DEFINE_DIALOG(DIALOG_005, 1, 5, 30, 200, _("\
-Hé, Mario! C'est vrai ce\n\
+Hé, Zac! C'est vrai ce\n\
 qu'on raconte? Tu as\n\
 vraiment battu le Roi\n\
 Bob-omb? Cool!\n\
@@ -172,7 +172,7 @@ côté du pont..."))
 
 DEFINE_DIALOG(DIALOG_009, 1, 4, 30, 200, _("\
 Ça fait longtemps qu'on\n\
-ne s'était pas vu, Mario!\n\
+ne s'était pas vu, Zac!\n\
 Fouiii! Tu es devenu super\n\
 rapide!\n\
 Tu t'es entraîné aux Jeux\n\
@@ -215,7 +215,7 @@ l'interrupteur des\n\
 casquettes-métal!\n\
 \n\
 Grâce aux casquettes-\n\
-métal, Mario peut devenir\n\
+métal, Zac peut devenir\n\
 invincible!\n\
 \n\
 Désormais, des\n\
@@ -232,7 +232,7 @@ l'interrupteur des\n\
 casquettes d'invisibilité.\n\
 \n\
 En portant une casquette\n\
-d'invisibilité, Mario\n\
+d'invisibilité, Zac\n\
 disparaîtra...\n\
 \n\
 Désormais des casquettes\n\
@@ -245,7 +245,7 @@ Voulez-vous sauvegarder?\n\
 
 DEFINE_DIALOG(DIALOG_013, 1, 6, 30, 200, _("\
 Vous avez récupéré 100\n\
-pièces! Mario sera\n\
+pièces! Zac sera\n\
 désormais plus puissant!\n\
 Voulez-vous sauvegarder?\n\
 \n\
@@ -253,7 +253,7 @@ Voulez-vous sauvegarder?\n\
 
 DEFINE_DIALOG(DIALOG_014, 1, 6, 30, 200, _("\
 Whoa, génial! Une autre\n\
-étoile de puissance! Mario\n\
+étoile de puissance! Zac\n\
 devient de plus en plus\n\
 courageux!\n\
 Voulez-vous sauvegarder?\n\
@@ -302,7 +302,7 @@ CHUT! Marchez doucement\n\
 dans les couloirs!!!"))
 
 DEFINE_DIALOG(DIALOG_020, 1, 6, 95, 150, _("\
-Mon très cher Mario:\n\
+Mon très cher Zac:\n\
 Viens vite au château,\n\
 je t'ai préparé un\n\
 délicieux gâteau...\n\
@@ -413,14 +413,14 @@ Vous voici arrivé au\n\
 château de la Princesse\n\
 grâce à un tuyau de\n\
 téléportation.\n\
-Contrôler Mario est très\n\
+Contrôler Zac est très\n\
 facile: appuyez sur [A]\n\
 pour sauter et sur [B] pour\n\
 attaquer. Appuyez sur [B]\n\
 pour lire les pancartes.\n\
 Utilisez le stick multi-\n\
 directionnel pour déplacer\n\
-Mario...\n\
+Zac...\n\
 Et maintenant, en route\n\
 vers le château!!!"))
 
@@ -428,7 +428,7 @@ DEFINE_DIALOG(DIALOG_034, 1, 6, 30, 200, _("\
 Bonjour! Nous sommes les\n\
 frères Lakitu et nous nous\n\
 ferons une joie de filmer\n\
-l'intrépide Mario tout au\n\
+l'intrépide Zac tout au\n\
 long de son périple.\n\
 \n\
 Vous pourrez choisir\n\
@@ -438,7 +438,7 @@ est impossible de bouger\n\
 la caméra, un signal\n\
 sonore retentira.\n\
 Pour jeter un oeil autour\n\
-de Mario, arrêtez-vous\n\
+de Zac, arrêtez-vous\n\
 et appuyez sur [C]^.\n\
 Appuyez sur le bouton [A]\n\
 pour revenir au jeu.\n\
@@ -466,11 +466,11 @@ celui de la caméra de\n\
 Lakitu, mais vous pouvez\n\
 le modifier en appuyant\n\
 sur [R] et ainsi utiliser\n\
-la 『caméra-Mario』.\n\
+la 『caméra-Zac』.\n\
 Appuyez sur [R] à nouveau\n\
 pour utiliser la caméra de\n\
 Lakitu. Appuyez sur [C]|\n\
-pour voir Mario de loin,\n\
+pour voir Zac de loin,\n\
 quelque soit le mode de\n\
 vue que vous utilisez."))
 
@@ -480,7 +480,7 @@ Appuyez sur [C]^ pour jeter\n\
 un coup d'oeil. Profitez\n\
 de la vue!\n\
 Appuyez sur [R] pour\n\
-utiliser la caméra-Mario\n\
+utiliser la caméra-Zac\n\
 qui suivra toujours de\n\
 près notre petit ami.\n\
 Appuyez à nouveau sur [R]\n\
@@ -599,7 +599,7 @@ Fouiii! J'suis naze!!!\n\
 Tu devrais peut-être\n\
 arrêter les pâtes aux\n\
 oeufs...\n\
-Allez, ciao Mario!\n\
+Allez, ciao Zac!\n\
 Lâche le bouton [A] sinon\n\
 j'te balance dans le vide\n\
 mon gros..."))
@@ -754,7 +754,7 @@ Roulez jeunesse!"))
 
 DEFINE_DIALOG(DIALOG_055, 1, 2, 30, 200, _("\
 Salut mon tout petit\n\
-Mario...\n\
+Zac...\n\
 Alors, il paraît que tu es\n\
 un rapide?\n\
 Mais es-tu aussi rapide\n\
@@ -788,7 +788,7 @@ Tu as trouvé mon bébé!!!\n\
 Mon chou...\n\
 Mon p'tit chou...\n\
 Comment te prouver ma\n\
-gratitude, gros Mario?\n\
+gratitude, gros Zac?\n\
 Tu es formidable...\n\
 Tiens, prends cette étoile.\n\
 Tu l'as bien méritée...\n\
@@ -874,7 +874,7 @@ envoler comme un oiseau!\n\
 \n\
 Utilisez le stick multi-\n\
 directionnel pour diriger\n\
-Mario. Appuyez vers le\n\
+Zac. Appuyez vers le\n\
 bas pour prendre de\n\
 l'altitude, et vers le haut\n\
 pour piquer du nez.\n\
@@ -906,7 +906,7 @@ le stick multidirectionnel\n\
 et appuyez sur [A]. Ensuite,\n\
 relâcher le stick pour ne\n\
 pas retomber dans l'eau.\n\
-Attention: Mario ne peut\n\
+Attention: Zac ne peut\n\
 pas respirer sous l'eau!\n\
 Remontez à la surface\n\
 lorsque vous manquez\n\
@@ -918,7 +918,7 @@ les portes se trouvant\n\
 sous l'eau."))
 
 DEFINE_DIALOG(DIALOG_066, 1, 6, 30, 200, _("\
-Mario! Fais attention:\n\
+Zac! Fais attention:\n\
 Bowser est un gros\n\
 vicieux! Il va tenter de\n\
 te brûler les fesses avec\n\
@@ -950,14 +950,14 @@ une des bombes...\n\
 \n\
 Vise bien! Appuie sur [B]\n\
 pour lancer Bowser.\n\
-Bonne chance, Mario!\n\
+Bonne chance, Zac!\n\
 Tu en auras besoin...\n\
 \n\
 // ---Peach---"))
 
 DEFINE_DIALOG(DIALOG_067, 1, 3, 30, 200, _("\
 HA HA! Dommage pour toi,\n\
-Mario! La P'tite Peach\n\
+Zac! La P'tite Peach\n\
 n'est pas là...\n\
 Mais si tu veux un gros\n\
 bisou, on peut toujours\n\
@@ -979,7 +979,7 @@ ou des flammes, vous\n\
 aurez le feu aux fesses!\n\
 Mais pas de panique:\n\
 vous pourrez toujours\n\
-contrôler Mario...\n\
+contrôler Zac...\n\
 Restez calme!"))
 
 DEFINE_DIALOG(DIALOG_069, 1, 6, 30, 200, _("\
@@ -1075,7 +1075,7 @@ bouton [A] pour monter plus\n\
 vite."))
 
 DEFINE_DIALOG(DIALOG_075, 1, 5, 30, 200, _("\
-Mario! Mon château est\n\
+Zac! Mon château est\n\
 en danger, et Bowser en\n\
 est le responsable...\n\
 Toi seul peut contrecarrer\n\
@@ -1101,21 +1101,21 @@ il mène à une des étoiles\n\
 secrètes du château!\n\
 \n\
 Trouve cette étoile, mon\n\
-petit Mario! Elle te sera\n\
+petit Zac! Elle te sera\n\
 très utile. Je t'en prie,\n\
 aide-nous!\n\
 \n\
 Retrouve toutes les étoiles\n\
 du château et tu pourras\n\
 nous délivrer!\n\
-Je t'en prie, Mario!\n\
+Je t'en prie, Zac!\n\
 Sauve-nous!"))
 
 DEFINE_DIALOG(DIALOG_076, 1, 3, 30, 200, _("\
 Grâce au pouvoir des\n\
 étoiles, le château\n\
 revient à la vie...\n\
-Je t'en prie Mario,\n\
+Je t'en prie Zac,\n\
 botte les fesses du\n\
 vilain Bowser pas beau!\n\
 As-tu visité la pièce du\n\
@@ -1177,7 +1177,7 @@ intelligent?"))
 DEFINE_DIALOG(DIALOG_082, 1, 4, 30, 200, _("\
 Accroche-toi à ta\n\
 casquette, gentil petit\n\
-Mario...\n\
+Zac...\n\
 \n\
 Si jamais tu la perds, tu\n\
 devras retourner la\n\
@@ -1192,7 +1192,7 @@ de sérieux ennuis...\n\
 Elle est enfermée dans un\n\
 des murs du château.\n\
 Tu dois absolument l'aider\n\
-mon gros Mario! Savais-\n\
+mon gros Zac! Savais-\n\
 tu qu'il existe des\n\
 mondes dans les murs?\n\
 Les sbires du Bowser pas\n\
@@ -1273,7 +1273,7 @@ Flèche:\n\
 DEFINE_DIALOG(DIALOG_090, 1, 6, 30, 200, _("\
 BWA HA HA HA HA HA!!!\n\
 Tu es tombé dans mon\n\
-piège, petit Mario!\n\
+piège, petit Zac!\n\
 Mais voici un conseil\n\
 d'ami: prends garde à ne\n\
 pas tomber!"))
@@ -1286,8 +1286,8 @@ courants à votre\n\
 avantage..."))
 
 DEFINE_DIALOG(DIALOG_092, 1, 5, 30, 200, _("\
-Mario...\n\
-Mon p'tit Mario...\n\
+Zac...\n\
+Mon p'tit Zac...\n\
 Tu m'cherches ou quoi?\n\
 Tu la veux ta baffe?\n\
 Alors tu vas l'avoir!\n\
@@ -1298,7 +1298,7 @@ BWA HA HA HA HA HA!!!\n\
 C'est l'heure du goûter!"))
 
 DEFINE_DIALOG(DIALOG_093, 1, 6, 30, 200, _("\
-Mario?!?\n\
+Zac?!?\n\
 Tu es encore là, toi?\n\
 Très bien, tu l'auras\n\
 voulu! Cette fois-ci, je\n\
@@ -1361,7 +1361,7 @@ Hin...hin...hin..."))
 
 DEFINE_DIALOG(DIALOG_099, 1, 3, 95, 200, _("\
 Hé...hé...hé...\n\
-Ciao bello Mario!\n\
+Ciao bello Zac!\n\
 Moi j'traverse les murs!\n\
 Tu peux le faire, toi?\n\
 Hin...hin...hin..."))
@@ -1546,7 +1546,7 @@ Oh que non!\n\
 Tiens, voici l'étoile.\n\
 Dette de jeu...\n\
 Dette d'honneur...\n\
-Ciao petit Mario!\n\
+Ciao petit Zac!\n\
 Si tu veux me revoir,\n\
 choisis cette étoile sur\n\
 l'écran du départ.\n\
@@ -1598,7 +1598,7 @@ GWA HI HOU HÉ HEU...HA!"))
 
 DEFINE_DIALOG(DIALOG_121, 1, 4, 30, 200, _("\
 NOoOoOoOoOoOoOoOon!\n\
-Mario... Méchant petit!\n\
+Zac... Méchant petit!\n\
 Cette fois-ci...\n\
 ...je suis cuit!!!\n\
 Mes pouvoirs maléfiques\n\
@@ -1612,7 +1612,7 @@ C'est insupportable!\n\
 Mais je reviendrai...\n\
 Un jour... Je reviendrai!\n\
 Et ce jour-là...\n\
-Bye Bye Mario! BWA HA!!"))
+Bye Bye Zac! BWA HA!!"))
 
 DEFINE_DIALOG(DIALOG_122, 1, 6, 30, 200, _("\
 -Le Trou Noir-\n\
@@ -1701,7 +1701,7 @@ deviendront solides...\n\
 Si vous portez une\n\
 casquette-métal, vous\n\
 vous transformerez en\n\
-Métal Mario! Vous pourrez\n\
+Métal Zac! Vous pourrez\n\
 alors marcher sous l'eau.\n\
 Faites un essai pour voir!"))
 
@@ -1740,7 +1740,7 @@ Tu l'auras pas volé!\n\
 Houuuuuu! Le tricheur!"))
 
 DEFINE_DIALOG(DIALOG_133, 1, 6, 30, 200, _("\
-Mario! C'est toi?\n\
+Zac! C'est toi?\n\
 Comme je suis heureux de\n\
 te voir!\n\
 La Princesse, comme nous\n\
@@ -1790,14 +1790,14 @@ chance dans d'autres\n\
 niveaux...\n\
 Aide-nous le plus vite\n\
 possible, mon mignon petit\n\
-Mario en sucre..."))
+Zac en sucre..."))
 
 DEFINE_DIALOG(DIALOG_135, 1, 6, 30, 200, _("\
 Bowser a volé les étoiles!\n\
 Je l'ai vu!\n\
 De mes propres yeux!\n\
 Il faut que tu nous\n\
-viennes en aide, Mario...\n\
+viennes en aide, Zac...\n\
 \n\
 Il a caché 6 étoiles dans\n\
 chaque monde, mais tu ne\n\
@@ -1850,7 +1850,7 @@ Rodéo juste avant de\n\
 toucher le sol..."))
 
 DEFINE_DIALOG(DIALOG_137, 1, 5, 30, 200, _("\
-Merci Mario!\n\
+Merci Zac!\n\
 Grâce à tes étoiles de\n\
 puissance, Bowser est allé\n\
 se réfugier dans une\n\
@@ -1936,7 +1936,7 @@ La Princesse est juste de\n\
 l'autre côté...\n\
 Pouvez-vous l'entendre\n\
 crier votre nom?\n\
-『Marioooooo!』"))
+『Zacooooo!』"))
 
 DEFINE_DIALOG(DIALOG_144, 1, 5, 150, 200, _("\
 Vous avez récupéré 30\n\
@@ -1977,7 +1977,7 @@ et bleu?\n\
 Les casquettes provenant\n\
 des blocs de couleur\n\
 peuvent être très utiles...\n\
-Allez, en route Mario...\n\
+Allez, en route Zac...\n\
 Et que la force soit avec\n\
 toi, petit homme."))
 
@@ -2099,7 +2099,7 @@ Au fait, la Princesse est\n\
 toujours emprisonnée dans\n\
 les murs du château!\n\
 Sauve-la, mon mignon\n\
-Mario rouge et bleu...\n\
+Zac rouge et bleu...\n\
 Heu... Tu savais qu'il\n\
 existe aussi des niveaux\n\
 dans les murs, hein?"))
@@ -2108,7 +2108,7 @@ DEFINE_DIALOG(DIALOG_155, 1, 5, 30, 200, _("\
 Grâce au pouvoir des\n\
 étoiles, le château revient\n\
 peu à peu à la vie...\n\
-Je t'en prie Mario,\n\
+Je t'en prie Zac,\n\
 va affronter Bowser!\n\
 Connais-tu la salle du\n\
 miroir? Fais attention à\n\
@@ -2172,7 +2172,7 @@ debout, appuyez sur [A] ou\n\
 sur [B]."))
 
 DEFINE_DIALOG(DIALOG_161, 1, 4, 30, 200, _("\
-Mario!?!?!\n\
+Zac!?!?!\n\
 C'est toi? Vraiment toi?\n\
 Ça fait un bout de temps\n\
 que je ne t'avais pas vu!\n\
@@ -2195,7 +2195,7 @@ admiratrice, qui sait?\n\
 『Merci d'avoir joué au\n\
 plus beau jeu de toute la\n\
 galaxie:\n\
-MARIO 64!!!\n\
+ZAC 64!!!\n\
 Il reste sûrement des\n\
 niveaux que vous ne\n\
 connaissez pas par coeur,\n\
@@ -2203,7 +2203,7 @@ alors...\n\
 Voici quelques munitions!\n\
 A bientôt et merci!\n\
 --Les créateurs de\n\
-/Mario 64..."))
+/Zac 64..."))
 
 DEFINE_DIALOG(DIALOG_162, 1, 2, 30, 200, _("\
 Oh, non!\n\
@@ -2236,7 +2236,7 @@ Aaaargh! Le château\n\
 regagne tous ses pouvoirs,\n\
 c'est insupportable!\n\
 GnAaAaAaAaAaAaAaArgh!\n\
-A la prochaine, Mario...\n\
+A la prochaine, Zac...\n\
 Tu sais bien que je ne\n\
 suis pas du genre à\n\
 abandonner si facilement!\n\
@@ -2249,7 +2249,7 @@ Beuuuuuuuu...\n\
 J'ai trop mangé, moi...\n\
 Beuuuuuuuu...\n\
 Mm? Qui es-tu?\n\
-Mario! Te voilà, rigolo!\n\
+Zac! Te voilà, rigolo!\n\
 Ça te dit une petite\n\
 course?\n\
 A moins que tu aies peur!\n\

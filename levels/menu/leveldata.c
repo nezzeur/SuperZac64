@@ -29,12 +29,12 @@ ALIGNED8 static const u8 texture_menu_dark_stone[] = {
 
 // 0x07001018 - 0x07002018
 ALIGNED8 static const u8 texture_menu_mario_save[] = {
-#include "levels/menu/main_menu_seg7.01018.rgba16.inc.c"
+#include "levels/menu/zac_save_custom.rgba16.inc.c"
 };
 
 // 0x07002018 - 0x07003018
 ALIGNED8 static const u8 texture_menu_mario_new[] = {
-#include "levels/menu/main_menu_seg7.02018.rgba16.inc.c"
+#include "levels/menu/zac_new_custom.rgba16.inc.c"
 };
 
 // 0x07003018 - 0x07003118
@@ -416,12 +416,12 @@ static const Vtx vertex_menu_hand[] = {
 
 // 0x07006328 - 0x07006B28
 ALIGNED8 static const u8 texture_menu_idle_hand[] = {
-#include "levels/menu/main_menu_seg7.06328.rgba16.inc.c"
+#include "levels/menu/zac_hand_custom.rgba16.inc.c"
 };
 
 // 0x07006B28 - 0x07007328
 ALIGNED8 static const u8 texture_menu_grabbing_hand[] = {
-#include "levels/menu/main_menu_seg7.06B28.rgba16.inc.c"
+#include "levels/menu/zac_hand_grab_custom.rgba16.inc.c"
 };
 
 // 0x07007328 - 0x070073A0
@@ -1513,12 +1513,12 @@ ALIGNED8 static const u8 texture_menu_font_char_question[] = {
 
 // 0x0700B740
 ALIGNED8 static const u8 texture_menu_font_char_mface1[] = {
-#include "levels/menu/main_menu_seg7_us.0B740.ia8.inc.c"
+#include "levels/menu/zac_face_1_custom.ia8.inc.c"
 };
 
 // 0x0700B780
 ALIGNED8 static const u8 texture_menu_font_char_mface2[] = {
-#include "levels/menu/main_menu_seg7_us.0B780.ia8.inc.c"
+#include "levels/menu/zac_face_2_custom.ia8.inc.c"
 };
 
 // 0x0700B7C0

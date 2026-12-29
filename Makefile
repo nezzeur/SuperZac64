@@ -899,6 +899,15 @@ $(BUILD_DIR)/%.table: %.aiff
 $(BUILD_DIR)/%.aifc: $(BUILD_DIR)/%.table %.aiff
 	$(VADPCM_ENC) -c $^ $@
 
+# Samples in sound/custom_samples replace the extracted ones of the same name.
+CUSTOM_AIFCS := $(patsubst sound/custom_samples/%.aiff,$(BUILD_DIR)/sound/samples/%.aifc,$(wildcard sound/custom_samples/*/*.aiff))
+
+$(CUSTOM_AIFCS:.aifc=.table): $(BUILD_DIR)/sound/samples/%.table: sound/custom_samples/%.aiff
+	$(AIFF_EXTRACT_CODEBOOK) $< >$@
+
+$(CUSTOM_AIFCS): $(BUILD_DIR)/sound/samples/%.aifc: $(BUILD_DIR)/sound/samples/%.table sound/custom_samples/%.aiff
+	$(VADPCM_ENC) -c $^ $@
+
 $(BUILD_DIR)/rsp/%.bin $(BUILD_DIR)/rsp/%_data.bin: rsp/%.s
 	$(RSPASM) -sym $@.sym -definelabel $(VERSION_DEF) 1 -definelabel $(GRUCODE_DEF) 1 -strequ CODE_FILE $(BUILD_DIR)/rsp/$*.bin -strequ DATA_FILE $(BUILD_DIR)/rsp/$*_data.bin $<
 

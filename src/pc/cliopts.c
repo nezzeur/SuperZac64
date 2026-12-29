@@ -14,7 +14,7 @@
 struct PCCLIOptions gCLIOpts;
 
 static void print_help(void) {
-    printf("Super Mario 64 PC Port\n");
+    printf("Super Zac 64\n");
     printf("%-20s\tEnables the cheat menu.\n", "--cheats");
     printf("%-20s\tSaves the configuration file as CONFIGNAME.\n", "--configfile CONFIGNAME");
     printf("%-20s\tSets additional data directory name (only 'res' is used by default).\n", "--gamedir DIRNAME");

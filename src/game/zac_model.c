@@ -4,12 +4,14 @@
 #include "engine/graph_node.h"
 #include "engine/math_util.h"
 #include "area.h"
+#include "audio/external.h"
 #include "game_init.h"
 #include "level_update.h"
 #include "mario.h"
 #include "mario_misc.h"
 #include "memory.h"
 #include "rendering_graph_node.h"
+#include "sound_init.h"
 #include "zac_model.h"
 
 /*
@@ -148,20 +150,15 @@ static const Gfx sZacSetupMetal[] = {
 ZAC_TEXTURE_SETUP(sZacSetupBody, sZacTexture0);
 ZAC_TEXTURE_SETUP(sZacSetupLegs, sZacTexture1);
 
-Gfx *geo_zac_render(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
-    struct GraphNodeGenerated *asGenerated = (struct GraphNodeGenerated *) node;
-    struct MarioBodyState *bodyState = &gBodyStates[asGenerated->parameter];
-    f32 skin[ZAC_PARTS][4][3];
-    s32 metal, layer, material = -1;
+// Draws Zac in the space of the transform, which is applied over the current matrix.
+static Gfx *zac_draw(f32 skin[ZAC_PARTS][4][3], Mat4 transform, s32 metal) {
+    s32 material = -1;
     Mat4 scale;
+    s32 row, col;
     Mtx *scaleMtx;
     Vtx *vertices;
     Gfx *head, *gfx;
     u32 i;
-
-    if (callContext != GEO_CONTEXT_RENDER) {
-        return NULL;
-    }
 
     head = alloc_display_list((ARRAY_COUNT(sZacBatches) * 2 + 20) * sizeof(Gfx));
     vertices = alloc_display_list(ARRAY_COUNT(sZacVertices) * sizeof(Vtx));
@@ -170,15 +167,14 @@ Gfx *geo_zac_render(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
         return NULL;
     }
 
-    metal = (bodyState->modelState & MODEL_STATE_METAL) != 0;
-    layer = (bodyState->modelState & MODEL_STATE_NOISE_ALPHA) ? LAYER_TRANSPARENT : LAYER_OPAQUE;
-    asGenerated->fnNode.node.flags = (asGenerated->fnNode.node.flags & 0xFF) | (layer << 8);
-
-    zac_compute_skin_matrices(skin, *mtx);
     zac_skin_vertices(vertices, skin, metal);
 
-    mtxf_identity(scale);
-    scale[0][0] = scale[1][1] = scale[2][2] = 1.0f / ZAC_PRECISION;
+    mtxf_copy(scale, transform);
+    for (row = 0; row < 3; row++) {
+        for (col = 0; col < 3; col++) {
+            scale[row][col] /= ZAC_PRECISION;
+        }
+    }
     mtxf_to_mtx(scaleMtx, scale);
 
     gfx = head;
@@ -211,4 +207,118 @@ Gfx *geo_zac_render(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
     gSPPopMatrix(gfx++, G_MTX_MODELVIEW);
     gSPEndDisplayList(gfx);
     return head;
+}
+
+Gfx *geo_zac_render(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
+    struct GraphNodeGenerated *asGenerated = (struct GraphNodeGenerated *) node;
+    struct MarioBodyState *bodyState = &gBodyStates[asGenerated->parameter];
+    f32 skin[ZAC_PARTS][4][3];
+    Mat4 identity;
+    s32 layer;
+
+    if (callContext != GEO_CONTEXT_RENDER) {
+        return NULL;
+    }
+
+    layer = (bodyState->modelState & MODEL_STATE_NOISE_ALPHA) ? LAYER_TRANSPARENT : LAYER_OPAQUE;
+    asGenerated->fnNode.node.flags = (asGenerated->fnNode.node.flags & 0xFF) | (layer << 8);
+
+    zac_compute_skin_matrices(skin, *mtx);
+    mtxf_identity(identity);
+    return zac_draw(skin, identity, (bodyState->modelState & MODEL_STATE_METAL) != 0);
+}
+
+/*
+ * Title and game over screens: Zac's bust follows the stick, and squashes like
+ * a spring when A is pressed.
+ */
+
+#define ZAC_TITLE_GAME_OVER 3
+
+// Pivots of the head and of the whole bust, in the bind pose.
+static const f32 sZacNeckHeight = 300.0f;
+static const f32 sZacWaistHeight = 200.0f;
+
+// Rotation around a point of the vertical axis, in the format of the skin matrices.
+static void zac_title_rotate_part(f32 part[4][3], Vec3s angle, f32 pivotHeight) {
+    Vec3f origin = { 0.0f, 0.0f, 0.0f };
+    Mat4 rotation;
+    s32 i, j;
+
+    mtxf_rotate_zxy_and_translate(rotation, origin, angle);
+    for (j = 0; j < 3; j++) {
+        for (i = 0; i < 3; i++) {
+            part[i][j] = rotation[i][j];
+        }
+        part[3][j] = -pivotHeight * rotation[1][j];
+    }
+    part[3][1] += pivotHeight;
+}
+
+Gfx *geo_zac_title(s32 callContext, struct GraphNode *node, UNUSED Mat4 *mtx) {
+    static f32 squash, squashVel, lookX, lookY;
+    static u16 timer;
+    f32 skin[ZAC_PARTS][4][3];
+    s32 gameOver = ((struct GraphNodeGenerated *) node)->parameter == ZAC_TITLE_GAME_OVER;
+    Vec3s headAngle, bustAngle;
+    Vec3f zero = { 0.0f, 0.0f, 0.0f };
+    Vec3s noAngle = { 0, 0, 0 };
+    Mat4 transform;
+    f32 height, width;
+    s32 p, i;
+
+    if (callContext != GEO_CONTEXT_RENDER) {
+        // Zac pops up from the ground.
+        squash = -0.9f;
+        squashVel = 0.0f;
+        lookX = lookY = 0.0f;
+        timer = 0;
+        return NULL;
+    }
+    node->flags = (node->flags & 0xFF) | (LAYER_OPAQUE << 8);
+    timer++;
+
+    if (gWarpTransition.isActive == 0 && (gPlayer1Controller->buttonPressed & A_BUTTON)) {
+        squashVel = -0.16f;
+        play_sound(SOUND_MARIO_TWIRL_BOUNCE, gDefaultSoundArgs);
+    }
+    squashVel += -0.16f * squash - 0.13f * squashVel;
+    squash += squashVel;
+    if (squash < -0.9f) {
+        squash = -0.9f;
+    } else if (squash > 0.6f) {
+        squash = 0.6f;
+    }
+    height = 1.0f + squash;
+    width = 1.0f / sqrtf(height);
+
+    lookX += (gPlayer1Controller->stickX / 64.0f - lookX) * 0.2f;
+    lookY += (gPlayer1Controller->stickY / 64.0f - lookY) * 0.2f;
+
+    if (gameOver) {
+        // Dizzy: the head rolls around.
+        vec3s_set(headAngle, 0x1400 + 0x900 * coss(timer * 0x300), 0x1000 * lookX,
+                  0xC00 * sins(timer * 0x300));
+    } else {
+        vec3s_set(headAngle, 0x200 * sins(timer * 0x280) - 0x1000 * lookY,
+                  0x700 * sins(timer * 0x130) + 0x1C00 * lookX, 0x300 * sins(timer * 0x1D0));
+    }
+    vec3s_set(bustAngle, 0, 0x500 * sins(timer * 0x130 - 0x1000) + 0xC00 * lookX,
+              0x180 * sins(timer * 0x1D0));
+
+    for (p = 0; p < ZAC_PARTS; p++) {
+        zac_title_rotate_part(skin[p], noAngle, 0.0f);
+    }
+    zac_title_rotate_part(skin[2], headAngle, sZacNeckHeight);
+
+    // Squash around the waist.
+    mtxf_rotate_zxy_and_translate(transform, zero, bustAngle);
+    for (i = 0; i < 3; i++) {
+        transform[0][i] *= width;
+        transform[1][i] *= height;
+        transform[2][i] *= width;
+    }
+    transform[3][1] = sZacWaistHeight * (1.0f - height);
+
+    return zac_draw(skin, transform, FALSE);
 }

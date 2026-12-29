@@ -3320,6 +3320,8 @@ const Gfx intro_seg7_dl_0700B3A0[] = {
     gsSPEndDisplayList(),
 };
 
+#include "levels/intro/zac_logo.inc.c"
+
 // 0x0700B420 - 0x0700B460
 static const Vtx intro_seg7_vertex_0700B420[] = {
     {{{    96,     42,     -1}, 0, {     0,    512}, {0xff, 0xff, 0xff, 0xff}}},

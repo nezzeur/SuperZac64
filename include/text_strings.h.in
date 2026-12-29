@@ -136,16 +136,16 @@
  * File Select Text
  */
 // Main Screens
-#define TEXT_MARIO _("MARIO") // View Score Menu
+#define TEXT_MARIO _(" ZAC") // View Score Menu
 #define TEXT_SELECT_FILE _("SELECT FILE")
 #define TEXT_CHECK_FILE _("CHECK FILE")
 #define TEXT_COPY_FILE _("COPY FILE")
 #define TEXT_ERASE_FILE _("ERASE FILE")
 #define TEXT_SOUND_SELECT _("SOUND SELECT")
-#define TEXT_FILE_MARIO_A _("MARIO A")
-#define TEXT_FILE_MARIO_B _("MARIO B")
-#define TEXT_FILE_MARIO_C _("MARIO C")
-#define TEXT_FILE_MARIO_D _("MARIO D")
+#define TEXT_FILE_MARIO_A _("  ZAC A")
+#define TEXT_FILE_MARIO_B _("  ZAC B")
+#define TEXT_FILE_MARIO_C _("  ZAC C")
+#define TEXT_FILE_MARIO_D _("  ZAC D")
 
 // Menu Options
 #define TEXT_SCORE _("SCORE")
@@ -185,7 +185,7 @@
 #define TEXT_SURE _("SURE?")
 #define TEXT_YES _("YES")
 #define TEXT_NO _("NO")
-#define TEXT_FILE_MARIO_A_JUST_ERASED _("MARIO A JUST ERASED")
+#define TEXT_FILE_MARIO_A_JUST_ERASED _("  ZAC A JUST ERASED")
 
 /**
  * Menus Text (Pause, Course Completed)
@@ -201,7 +201,7 @@
 #endif
 
 // Camera Options
-#define TEXT_LAKITU_MARIO _("LAKITU + MARIO")
+#define TEXT_LAKITU_MARIO _("LAKITU + ZAC")
 #define TEXT_LAKITU_STOP _("LAKITU + STOP")
 #define TEXT_NORMAL_UPCLOSE __("(NORMAL)(UP-CLOSE)")
 #define TEXT_NORMAL_FIXED __("(NORMAL)(FIXED)")
@@ -220,15 +220,15 @@
 /**
  * Ending Peach cutscene text.
  */
-#define TEXT_FILE_MARIO_EXCLAMATION _("Mario!")
+#define TEXT_FILE_MARIO_EXCLAMATION _("Zac!")
 #define TEXT_POWER_STARS_RESTORED __("The power of the Stars is restored to the castle...")
 #define TEXT_THANKS_TO_YOU __("...and it's all thanks to you!")
-#define TEXT_THANK_YOU_MARIO __("Thank you, Mario!")
+#define TEXT_THANK_YOU_MARIO __("Thank you, Zac!")
 #define TEXT_SOMETHING_SPECIAL __("We have to do something special for you...")
 #define TEXT_LISTEN_EVERYBODY _("Listen, everybody,")
 #define TEXT_LETS_HAVE_CAKE _("let's bake a delicious cake...")
-#define TEXT_FOR_MARIO _("...for Mario...")
-#define TEXT_FILE_MARIO_QUESTION _("Mario!")
+#define TEXT_FOR_MARIO _("...for Zac...")
+#define TEXT_FILE_MARIO_QUESTION _("Zac!")
 
 #endif
 
@@ -298,8 +298,8 @@
 #define TEXT_SURE_FR _("OK?")
 #define TEXT_SURE_DE _("SICHER?")
 
-#define TEXT_FILE_MARIO_A_JUST_ERASED_FR _("MARIO A EFFACÉ")
-#define TEXT_FILE_MARIO_A_JUST_ERASED_DE _("MARIO A GELÖSCHT")
+#define TEXT_FILE_MARIO_A_JUST_ERASED_FR _("  ZAC A EFFACÉ")
+#define TEXT_FILE_MARIO_A_JUST_ERASED_DE _("  ZAC A GELÖSCHT")
 
 #define TEXT_SOUND_SELECT_FR _("SON")
 #define TEXT_SOUND_SELECT_DE _("SOUND")
@@ -385,19 +385,19 @@
 // French
 #define TEXT_POWER_STARS_RESTORED_FR _("Grâce aux étoiles, le château a retrouvé ses pouvoirs...")
 #define TEXT_THANKS_TO_YOU_FR        _("...et ceci grâce à toi!")
-#define TEXT_THANK_YOU_MARIO_FR      _("Merci, Mario!")
+#define TEXT_THANK_YOU_MARIO_FR      _("Merci, Zac!")
 #define TEXT_SOMETHING_SPECIAL_FR    _("Tu mérites une récompense...")
 #define TEXT_COME_ON_EVERYBODY_FR    _("Venez les amis...")
 #define TEXT_LETS_HAVE_CAKE_FR       _("Allons préparer un délicieux gâteau...")
-#define TEXT_FOR_MARIO_FR            _("...pour Mario...")
+#define TEXT_FOR_MARIO_FR            _("...pour Zac...")
 // German
 #define TEXT_POWER_STARS_RESTORED_DE _("Die Macht der Sterne ruht wieder sicher im Schloss...")
 #define TEXT_THANKS_TO_YOU_DE        _("...und alles dank Deiner Hilfe!")
-#define TEXT_THANK_YOU_MARIO_DE      _("Vielen Dank, Mario!")
+#define TEXT_THANK_YOU_MARIO_DE      _("Vielen Dank, Zac!")
 #define TEXT_SOMETHING_SPECIAL_DE    _("Wir haben eine Überraschung für Dich...")
 #define TEXT_COME_ON_EVERYBODY_DE    _("Hört alle her...")
 #define TEXT_LETS_HAVE_CAKE_DE       _("Laßt uns einen leckeren Kuchen backen...")
-#define TEXT_FOR_MARIO_DE            _("...für Mario...")
+#define TEXT_FOR_MARIO_DE            _("...für Zac...")
 
 /**
  * Course Table names for Score Menu Save view
@@ -424,7 +424,7 @@
 #define TEXT_MENU_COTMC _("   CAVERN OF THE METAL CAP")
 #define TEXT_MENU_TOTWC _("   TOWER OF THE WING CAP")
 #define TEXT_MENU_VCUTM _("   VANISH CAP UNDER THE MOAT")
-#define TEXT_MENU_WMOTR _("   WING MARIO OVER THE RAINBOW")
+#define TEXT_MENU_WMOTR _("   WING ZAC OVER THE RAINBOW")
 #define TEXT_MENU_SA _("   THE SECRET AQUARIUM")
 #define TEXT_MENU_NONE _("")
 #define TEXT_MENU_STARS _("   CASTLE SECRET STARS")

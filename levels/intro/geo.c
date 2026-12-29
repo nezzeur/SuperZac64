@@ -8,6 +8,7 @@
 #include "game/moving_texture.h"
 #include "game/screen_transition.h"
 #include "game/paintings.h"
+#include "game/zac_model.h"
 #include "menu/debug_level_select.h"
 #include "menu/intro_geo.h"
 
@@ -59,7 +60,10 @@ const GeoLayout intro_geo_00035C[] = {
       GEO_OPEN_NODE(),
          GEO_CAMERA_FRUSTUM(45, 128, 16384),
          GEO_OPEN_NODE(),
-            GEO_ASM(2, geo_draw_mario_head_goddard),
+            GEO_CAMERA(0, 0, 330, 330, 0, 325, 0, 0x00000000),
+            GEO_OPEN_NODE(),
+               GEO_ASM(2, geo_zac_title),
+            GEO_CLOSE_NODE(),
          GEO_CLOSE_NODE(),
       GEO_CLOSE_NODE(),
    GEO_CLOSE_NODE(),
@@ -81,7 +85,10 @@ const GeoLayout intro_geo_0003B8[] = {
       GEO_OPEN_NODE(),
          GEO_CAMERA_FRUSTUM(45, 128, 16384),
          GEO_OPEN_NODE(),
-            GEO_ASM(3, geo_draw_mario_head_goddard),
+            GEO_CAMERA(0, 0, 330, 330, 0, 325, 0, 0x00000000),
+            GEO_OPEN_NODE(),
+               GEO_ASM(3, geo_zac_title),
+            GEO_CLOSE_NODE(),
          GEO_CLOSE_NODE(),
       GEO_CLOSE_NODE(),
    GEO_CLOSE_NODE(),

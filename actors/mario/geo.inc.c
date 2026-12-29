@@ -1817,6 +1817,23 @@ const GeoLayout zac_geo_body[] = {
             GEO_ANIMATED_PART(LAYER_OPAQUE, 68, 0, 0, NULL),
             GEO_OPEN_NODE(),
                GEO_ASM(1, geo_zac_capture_part),
+               GEO_SWITCH_CASE(0, geo_switch_mario_cap_on_off), // shows the wings below with the wing cap
+               GEO_TRANSLATE_ROTATE(0, 50, -45, -60, 22, -40, -135),
+               GEO_OPEN_NODE(),
+                  GEO_ASM(0, geo_mario_rotate_wing_cap_wings),
+                  GEO_ROTATION_NODE(0x00, 0, 0, 0),
+                  GEO_OPEN_NODE(),
+                     GEO_DISPLAY_LIST(LAYER_ALPHA, mario_cap_wings), // left
+                  GEO_CLOSE_NODE(),
+               GEO_CLOSE_NODE(),
+               GEO_TRANSLATE_ROTATE(0, 50, -45, 60, -22, 40, -135),
+               GEO_OPEN_NODE(),
+                  GEO_ASM(1, geo_mario_rotate_wing_cap_wings),
+                  GEO_ROTATION_NODE(0x00, 0, 0, 0),
+                  GEO_OPEN_NODE(),
+                     GEO_DISPLAY_LIST(LAYER_ALPHA, mario_cap_wings), // right
+                  GEO_CLOSE_NODE(),
+               GEO_CLOSE_NODE(),
                GEO_ANIMATED_PART(LAYER_OPAQUE, 71, -5, 0, NULL),
                GEO_OPEN_NODE(),
                   GEO_ASM(0, geo_mario_head_rotation),
