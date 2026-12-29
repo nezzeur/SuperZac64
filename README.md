@@ -64,7 +64,7 @@ Il faut **ta propre ROM** de Super Mario 64. Elle n'est pas fournie ici et ne do
    ./build/us_pc/sm64.us.f3dex2e
    ```
 
-Pour les ROM européenne ou japonaise, utilise `baserom.eu.z64` ou `baserom.jp.z64`, avec `VERSION=eu` ou `VERSION=jp`.
+Pour les ROM européenne ou japonaise, utilise `baserom.eu.z64` ou `baserom.jp.z64`, avec `VERSION=eu` ou `VERSION=jp`. Ces deux versions n'ont pas été testées avec le mod.
 
 ### Options de lancement
 
