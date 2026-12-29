@@ -37,7 +37,7 @@ static const Lights1 mario_brown2_lights_group = gdSPDefLights1(
 );
 
 // 0x04000090
-ALIGNED8 static const u8 mario_texture_metal[] = {
+ALIGNED8 const u8 mario_texture_metal[] = {
 #include "actors/mario/mario_metal.rgba16.inc.c"
 };
 
@@ -124,12 +124,12 @@ ALIGNED8 static const u8 mario_texture_wings_half_2[] = {
 };
 
 // 0x0400A090
-ALIGNED8 static const u8 mario_texture_metal_wings_half_1[] = {
+ALIGNED8 const u8 mario_texture_metal_wings_half_1[] = {
 #include "actors/mario/mario_metal_wing_unused.rgba16.inc.c"
 };
 
 // 0x0400B090
-ALIGNED8 static const u8 mario_texture_metal_wings_half_2[] = {
+ALIGNED8 const u8 mario_texture_metal_wings_half_2[] = {
 #include "actors/mario/mario_metal_wing_tip_unused.rgba16.inc.c"
 };
 
