@@ -24,9 +24,16 @@
 // Extra precision for the s16 vertex positions, undone by a scale matrix.
 #define ZAC_PRECISION 8
 
+enum ZacMaterial { ZAC_MATERIAL_SKIN, ZAC_MATERIAL_PLAIN, ZAC_MATERIAL_EYES, ZAC_MATERIAL_CAP };
+
+enum ZacCap { ZAC_CAP_ON, ZAC_CAP_OFF, ZAC_CAP_IN_HAND };
+
+#define ZAC_PART_RIGHT_HAND 8
+
 struct ZacVertex {
     f32 pos[3];
     s16 tc[2];
+    u8 color[3];
     s8 normal[3];
     u8 part[4];
     f32 weight[4];
@@ -82,19 +89,52 @@ void zac_compute_skin_matrices(f32 (*skin)[4][3], const f32 (*invBind)[4][3], Ma
     }
 }
 
-static void zac_skin_vertices(Vtx *out, f32 skin[ZAC_PARTS][4][3], s32 metal) {
+struct ZacLook {
+    s32 metal;
+    s32 eyesShut;
+    enum ZacCap cap;
+};
+
+// Finds where the light comes from in the space of a matrix that is relative to the camera.
+static void zac_compute_light(Vec3f light, Mat4 mtx) {
+    static const f32 sLight[] = { -0.35f, 0.65f, 0.68f };
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        f32 *axis = mtx[i];
+        light[i] = (sLight[0] * axis[0] + sLight[1] * axis[1] + sLight[2] * axis[2])
+                   / sqrtf(axis[0] * axis[0] + axis[1] * axis[1] + axis[2] * axis[2]);
+    }
+}
+
+static void zac_skin_batch(Vtx *out, const struct ZacBatch *batch, f32 skin[ZAC_PARTS][4][3],
+                           Vec3f light, const struct ZacLook *look) {
+    static const u8 sEyelidColor[] = { 176, 22, 16 };
+    s32 eyesShut = look->eyesShut && batch->material == ZAC_MATERIAL_EYES;
+    s32 capInHand = look->cap == ZAC_CAP_IN_HAND && batch->material == ZAC_MATERIAL_CAP;
+    // The skin texture already has some shading.
+    f32 ambient = batch->material == ZAC_MATERIAL_SKIN ? 0.85f : 0.58f;
+    f32 diffuse = batch->material == ZAC_MATERIAL_SKIN ? 0.25f : 0.5f;
     s32 v, i, j;
 
-    for (v = 0; v < ARRAY_COUNT(sZacVertices); v++) {
+    for (v = batch->firstVertex; v < batch->firstVertex + batch->numVertices; v++) {
         const struct ZacVertex *in = &sZacVertices[v];
+        const u8 *color = eyesShut ? sEyelidColor : in->color;
+        f32 bind[3] = { in->pos[0], in->pos[1], in->pos[2] };
         f32 pos[3] = { 0.0f, 0.0f, 0.0f };
         f32 normal[3] = { 0.0f, 0.0f, 0.0f };
 
-        for (i = 0; i < 4 && in->weight[i] > 0.0f; i++) {
-            f32(*m)[3] = skin[in->part[i]];
+        if (capInHand) {
             for (j = 0; j < 3; j++) {
-                pos[j] += in->weight[i] * (in->pos[0] * m[0][j] + in->pos[1] * m[1][j]
-                                           + in->pos[2] * m[2][j] + m[3][j]);
+                bind[j] += sZacCapInHandOffset[j];
+            }
+        }
+
+        for (i = 0; i < 4 && in->weight[i] > 0.0f; i++) {
+            f32(*m)[3] = skin[capInHand ? ZAC_PART_RIGHT_HAND : in->part[i]];
+            for (j = 0; j < 3; j++) {
+                pos[j] += in->weight[i]
+                          * (bind[0] * m[0][j] + bind[1] * m[1][j] + bind[2] * m[2][j] + m[3][j]);
                 normal[j] += in->weight[i] * (in->normal[0] * m[0][j] + in->normal[1] * m[1][j]
                                               + in->normal[2] * m[2][j]);
             }
@@ -106,13 +146,20 @@ static void zac_skin_vertices(Vtx *out, f32 skin[ZAC_PARTS][4][3], s32 metal) {
         out[v].v.flag = 0;
         out[v].v.tc[0] = in->tc[0];
         out[v].v.tc[1] = in->tc[1];
-        if (metal) {
+        if (look->metal) {
             for (j = 0; j < 3; j++) {
                 f32 n = normal[j];
                 out[v].n.n[j] = n > 127.0f ? 127 : (n < -127.0f ? -127 : n);
             }
         } else {
-            out[v].v.cn[0] = out[v].v.cn[1] = out[v].v.cn[2] = 255;
+            f32 length = sqrtf(normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]);
+            f32 shade = normal[0] * light[0] + normal[1] * light[1] + normal[2] * light[2];
+
+            shade = ambient + (shade > 0.0f && length > 0.0f ? diffuse * shade / length : 0.0f);
+            for (j = 0; j < 3; j++) {
+                f32 c = color[j] * shade;
+                out[v].v.cn[j] = c > 255.0f ? 255 : c;
+            }
         }
         out[v].v.cn[3] = 255;
     }
@@ -131,29 +178,33 @@ static const Gfx sZacSetupMetal[] = {
     gsSPEndDisplayList(),
 };
 
-#define ZAC_TEXTURE_SETUP(name, texture)                                                          \
-    static const Gfx name[] = {                                                                   \
-        gsDPPipeSync(),                                                                           \
-        gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 256, texture),                           \
-        gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 64, 0, G_TX_LOADTILE, 0, G_TX_CLAMP,             \
-                    G_TX_NOMASK, G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD),                \
-        gsDPLoadSync(),                                                                           \
-        gsDPLoadTile(G_TX_LOADTILE, 0, 0, 255 << G_TEXTURE_IMAGE_FRAC,                            \
-                     255 << G_TEXTURE_IMAGE_FRAC),                                                \
-        gsDPPipeSync(),                                                                           \
-        gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 64, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 8,        \
-                    G_TX_NOLOD, G_TX_CLAMP, 8, G_TX_NOLOD),                                       \
-        gsDPSetTileSize(G_TX_RENDERTILE, 0, 0, 255 << G_TEXTURE_IMAGE_FRAC,                       \
-                        255 << G_TEXTURE_IMAGE_FRAC),                                             \
-        gsSPEndDisplayList(),                                                                     \
-    }
+static const Gfx sZacSetupSkin[] = {
+    gsDPPipeSync(),
+    gsDPSetCombineMode(G_CC_MODULATERGBFADEA, G_CC_MODULATERGBFADEA),
+    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 256, sZacTexture),
+    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 64, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, G_TX_NOMASK,
+                G_TX_NOLOD, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD),
+    gsDPLoadSync(),
+    gsDPLoadTile(G_TX_LOADTILE, 0, 0, 255 << G_TEXTURE_IMAGE_FRAC, 255 << G_TEXTURE_IMAGE_FRAC),
+    gsDPPipeSync(),
+    gsDPSetTile(G_IM_FMT_RGBA, G_IM_SIZ_16b, 64, 0, G_TX_RENDERTILE, 0, G_TX_CLAMP, 8, G_TX_NOLOD,
+                G_TX_CLAMP, 8, G_TX_NOLOD),
+    gsDPSetTileSize(G_TX_RENDERTILE, 0, 0, 255 << G_TEXTURE_IMAGE_FRAC, 255 << G_TEXTURE_IMAGE_FRAC),
+    gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON),
+    gsSPEndDisplayList(),
+};
 
-ZAC_TEXTURE_SETUP(sZacSetupBody, sZacTexture0);
-ZAC_TEXTURE_SETUP(sZacSetupLegs, sZacTexture1);
+static const Gfx sZacSetupPlain[] = {
+    gsDPPipeSync(),
+    gsSPTexture(0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_OFF),
+    gsDPSetCombineMode(G_CC_SHADEFADEA, G_CC_SHADEFADEA),
+    gsSPEndDisplayList(),
+};
 
 // Draws Zac in the space of the transform, which is applied over the current matrix.
-static Gfx *zac_draw(f32 skin[ZAC_PARTS][4][3], Mat4 transform, s32 metal) {
-    s32 material = -1;
+static Gfx *zac_draw(f32 skin[ZAC_PARTS][4][3], Mat4 transform, Vec3f light,
+                     const struct ZacLook *look) {
+    s32 textured = -1;
     Mat4 scale;
     s32 row, col;
     Mtx *scaleMtx;
@@ -168,8 +219,6 @@ static Gfx *zac_draw(f32 skin[ZAC_PARTS][4][3], Mat4 transform, s32 metal) {
         return NULL;
     }
 
-    zac_skin_vertices(vertices, skin, metal);
-
     mtxf_copy(scale, transform);
     for (row = 0; row < 3; row++) {
         for (col = 0; col < 3; col++) {
@@ -180,22 +229,24 @@ static Gfx *zac_draw(f32 skin[ZAC_PARTS][4][3], Mat4 transform, s32 metal) {
 
     gfx = head;
     gSPMatrix(gfx++, scaleMtx, G_MTX_MODELVIEW | G_MTX_MUL | G_MTX_PUSH);
-    if (metal) {
+    if (look->metal) {
         gSPDisplayList(gfx++, sZacSetupMetal);
     } else {
         gDPPipeSync(gfx++);
         gSPClearGeometryMode(gfx++, G_LIGHTING);
-        gDPSetCombineMode(gfx++, G_CC_MODULATERGBFADEA, G_CC_MODULATERGBFADEA);
-        gSPTexture(gfx++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     }
 
     for (i = 0; i < ARRAY_COUNT(sZacBatches); i++) {
         const struct ZacBatch *batch = &sZacBatches[i];
 
-        if (!metal && batch->material != material) {
-            material = batch->material;
-            gSPDisplayList(gfx++, material == 0 ? sZacSetupBody : sZacSetupLegs);
+        if (batch->material == ZAC_MATERIAL_CAP && look->cap == ZAC_CAP_OFF) {
+            continue;
         }
+        if (!look->metal && textured != (batch->material == ZAC_MATERIAL_SKIN)) {
+            textured = batch->material == ZAC_MATERIAL_SKIN;
+            gSPDisplayList(gfx++, textured ? sZacSetupSkin : sZacSetupPlain);
+        }
+        zac_skin_batch(vertices, batch, skin, light, look);
         gSPVertex(gfx++, &vertices[batch->firstVertex], batch->numVertices, 0);
         gSPDisplayList(gfx++, batch->triangles);
     }
@@ -210,10 +261,20 @@ static Gfx *zac_draw(f32 skin[ZAC_PARTS][4][3], Mat4 transform, s32 metal) {
     return head;
 }
 
+// Same timing as geo_switch_mario_eyes.
+static s32 zac_eyes_are_shut(struct MarioBodyState *bodyState, s32 index) {
+    if (bodyState->eyeState == MARIO_EYES_BLINK) {
+        return (((index * 32 + gAreaUpdateCounter) >> 1) & 0x1F) < 6;
+    }
+    return bodyState->eyeState == MARIO_EYES_CLOSED || bodyState->eyeState == MARIO_EYES_DEAD;
+}
+
 Gfx *geo_zac_render(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
     struct GraphNodeGenerated *asGenerated = (struct GraphNodeGenerated *) node;
     struct MarioBodyState *bodyState = &gBodyStates[asGenerated->parameter];
     f32 skin[ZAC_PARTS][4][3];
+    struct ZacLook look;
+    Vec3f light;
     Mat4 identity;
     s32 layer;
 
@@ -226,7 +287,20 @@ Gfx *geo_zac_render(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
 
     zac_compute_skin_matrices(skin, sZacInvBind, sPartMatrices, ZAC_PARTS, *mtx);
     mtxf_identity(identity);
-    return zac_draw(skin, identity, (bodyState->modelState & MODEL_STATE_METAL) != 0);
+
+    look.metal = (bodyState->modelState & MODEL_STATE_METAL) != 0;
+    look.eyesShut = zac_eyes_are_shut(bodyState, asGenerated->parameter);
+    if (!(bodyState->capState & 1)) {
+        look.cap = ZAC_CAP_ON;
+    } else if (bodyState->handState == MARIO_HAND_HOLDING_CAP
+               || bodyState->handState == MARIO_HAND_HOLDING_WING_CAP) {
+        look.cap = ZAC_CAP_IN_HAND;
+    } else {
+        look.cap = ZAC_CAP_OFF;
+    }
+
+    zac_compute_light(light, *mtx);
+    return zac_draw(skin, identity, light, &look);
 }
 
 /*
@@ -257,10 +331,12 @@ static void zac_title_rotate_part(f32 part[4][3], Vec3s angle, f32 pivotHeight) 
 }
 
 Gfx *geo_zac_title(s32 callContext, struct GraphNode *node, UNUSED Mat4 *mtx) {
+    static Vec3f light = { -0.35f, 0.65f, 0.68f };
     static f32 squash, squashVel, lookX, lookY;
     static u16 timer;
     f32 skin[ZAC_PARTS][4][3];
     s32 gameOver = ((struct GraphNodeGenerated *) node)->parameter == ZAC_TITLE_GAME_OVER;
+    struct ZacLook look;
     Vec3s headAngle, bustAngle;
     Vec3f zero = { 0.0f, 0.0f, 0.0f };
     Vec3s noAngle = { 0, 0, 0 };
@@ -321,5 +397,8 @@ Gfx *geo_zac_title(s32 callContext, struct GraphNode *node, UNUSED Mat4 *mtx) {
     }
     transform[3][1] = sZacWaistHeight * (1.0f - height);
 
-    return zac_draw(skin, transform, FALSE);
+    look.metal = FALSE;
+    look.eyesShut = gameOver || (timer % 90) < 5;
+    look.cap = ZAC_CAP_ON;
+    return zac_draw(skin, transform, light, &look);
 }
