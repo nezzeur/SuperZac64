@@ -1,30 +1,114 @@
-# sm64ex
-Fork of [sm64-port/sm64-port](https://github.com/sm64-port/sm64-port) with additional features. 
+# Super Zac 64
 
-Feel free to report bugs and contribute, but remember, there must be **no upload of any copyrighted asset**. 
-Run `./extract_assets.py --clean && make clean` or `make distclean` to remove ROM-originated content.
+Un mod de Super Mario 64 pour PC et navigateur, où **tout le monde est Zac**.
 
-Please contribute **first** to the [nightly branch](https://github.com/sm64pc/sm64ex/tree/nightly/). New functionality will be merged to master once they're considered to be well-tested.
+![Zac, Zaquette et Bowzac](docs/zac/personnages.jpg)
 
-*Read this in other languages: [Español](README_es_ES.md), [Português](README_pt_BR.md), [简体中文](README_zh_CN.md) or [Bahasa Melayu](README_ms_MY.md).*
+| Personnage | Remplace | Ce qui change |
+| --- | --- | --- |
+| **Zac** | Mario | Casquette « Z », moustache, salopette, voix, tête de l'écran titre et icônes |
+| **Zaquette** | Peach | Robe rose, couronne, rouge à lèvres, voix, lettre, tableau et vitraux du château |
+| **Bowzac** | Bowser | Carapace à piques, cornes, crinière rouge, bracelets cloutés, tableau du château |
 
-## New features
+Les noms sont changés dans les textes anglais, français et allemands.
 
- * Options menu with various settings, including button remapping.
- * Optional external data loading (so far only textures and assembled soundbanks), providing support for custom texture packs.
- * Optional analog camera and mouse look (using [Puppycam](https://github.com/FazanaJ/puppycam)).
- * Optional OpenGL1.3-based renderer for older machines, as well as the original GL2.1, D3D11 and D3D12 renderers from Emill's [n64-fast3d-engine](https://github.com/Emill/n64-fast3d-engine/).
- * Option to disable drawing distances.
- * Optional model and texture fixes (e.g. the smoke texture).
- * Skip introductory Peach & Lakitu cutscenes with the `--skip-intro` CLI option
- * Cheats menu in Options (activate with `--cheats` or by pressing L thrice in the pause menu).
- * Support for both little-endian and big-endian save files (meaning you can use save files from both sm64-port and most emulators), as well as an optional text-based save format.
+La charge au sol change aussi : Zac s'écrase comme du slime, rebondit et envoie une onde de choc.
 
-Recent changes in Nightly have moved the save and configuration file path to `%HOMEPATH%\AppData\Roaming\sm64ex` on Windows and `$HOME/.local/share/sm64ex` on Linux. This behaviour can be changed with the `--savepath` CLI option.
-For example `--savepath .` will read saves from the current directory (which not always matches the exe directory, but most of the time it does);
-   `--savepath '!'` will read saves from the executable directory.
+## Commandes
 
-## Building
-For building instructions, please refer to the [wiki](https://github.com/sm64pc/sm64ex/wiki).
+| Action | Clavier | Manette (N64) |
+| --- | --- | --- |
+| Bouger | `Z` `Q` `S` `D` | Stick |
+| Sauter | `Espace` | A |
+| Frapper, attraper | `E` | B |
+| S'accroupir | `Ctrl` gauche | Z |
+| Charge au sol | `Espace` puis `Ctrl` gauche en l'air | A puis Z |
+| Caméra | Flèches | Boutons C |
+| Pause | `Échap` ou `Entrée` | Start |
 
-**Make sure you have MXE first before attempting to compile for Windows on Linux and WSL. Follow the guide on the wiki.**
+Les touches se changent dans le menu Options du jeu. Sur un clavier QWERTY, les déplacements sont sur `W` `A` `S` `D`.
+
+**Pour battre Bowzac :** passe derrière lui, attrape sa queue avec `E`, fais tourner le stick ou les touches, puis relâche avec `E` pour le lancer sur une bombe.
+
+## Installer sur Linux
+
+Il faut **ta propre ROM** de Super Mario 64. Elle n'est pas fournie ici et ne doit jamais être envoyée sur ce dépôt.
+
+1. Installe les outils (Debian, Ubuntu, Mint) :
+
+   ```bash
+   sudo apt install build-essential git python3 libglew-dev libsdl2-dev
+   ```
+
+2. Récupère le projet :
+
+   ```bash
+   git clone https://github.com/nezzeur/SuperZac64.git
+   ```
+
+   ```bash
+   cd SuperZac64
+   ```
+
+3. Copie ta ROM américaine (format `.z64`) dans ce dossier, sous le nom `baserom.us.z64`.
+
+4. Compile :
+
+   ```bash
+   make VERSION=us BETTERCAMERA=1 -j4
+   ```
+
+5. Joue :
+
+   ```bash
+   ./build/us_pc/sm64.us.f3dex2e
+   ```
+
+Pour les ROM européenne ou japonaise, utilise `baserom.eu.z64` ou `baserom.jp.z64`, avec `VERSION=eu` ou `VERSION=jp`.
+
+### Options de lancement
+
+| Option | Effet |
+| --- | --- |
+| `--skip-intro` | Passe l'intro du château |
+| `--fullscreen` | Plein écran |
+| `--cheats` | Active le menu de triche |
+| `--savepath DOSSIER` | Change le dossier des sauvegardes |
+
+Par défaut, les sauvegardes et les réglages sont dans `~/.local/share/sm64ex`.
+
+## Version navigateur
+
+Avec [Emscripten](https://emscripten.org/docs/getting_started/downloads.html) installé et activé :
+
+```bash
+make VERSION=us TARGET_WEB=1 -j4
+```
+
+Le résultat est dans `build/us_web`. Il contient des données de ta ROM : garde-le pour toi, ne le mets pas en ligne.
+
+## Où sont les fichiers de Zac
+
+| Fichiers | Contenu |
+| --- | --- |
+| `src/game/zac_model.c`, `actors/mario/zac_data.inc.c` | Zac |
+| `src/game/zac_peach_model.c`, `actors/peach/` | Zaquette |
+| `src/game/zac_bowser_model.c`, `actors/bowser/` | Bowzac |
+| `sound/custom_samples/` | Les voix |
+| `levels/castle_inside/zac_*`, `levels/castle_grounds/zac_*` | Tableaux, vitraux et signature |
+
+## Avant de publier
+
+Aucune donnée venant de la ROM ne doit être envoyée ici. Pour nettoyer le dossier :
+
+```bash
+make distclean
+```
+
+## Crédits
+
+Basé sur [sm64ex](https://github.com/sm64pc/sm64ex), lui-même issu de [sm64-port](https://github.com/sm64-port/sm64-port). Merci à toutes les personnes qui y ont contribué. Pour Windows, macOS ou Raspberry Pi, voir le [wiki de sm64ex](https://github.com/sm64pc/sm64ex/wiki).
+
+La documentation d'origine de sm64ex existe en [español](README_es_ES.md), [português](README_pt_BR.md), [简体中文](README_zh_CN.md) et [Bahasa Melayu](README_ms_MY.md).
+
+Super Mario 64 et ses personnages appartiennent à Nintendo. Ce mod est un projet de fan, sans lien avec Nintendo.

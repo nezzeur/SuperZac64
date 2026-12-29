@@ -4,7 +4,7 @@ DEFINE_DIALOG(DIALOG_000, 1, 6, 30, 200, _("\
 Du bist inmitten der\n\
 Kampfarena gelandet.\n\
 Sei vorsichtig!\n\
-Die von Bowser erbeuteten\n\
+Die von Bowzac erbeuteten\n\
 Power-Sterne findest Du\n\
 in den Wandgemälden.\n\
 Sprich zuerst mit Buddy,\n\
@@ -475,7 +475,7 @@ verboten. Verstöße werden\n\
 hart bestraft!\n\
 Niemals werden die\n\
 Power-Sterne, ein\n\
-Geschenk Bowsers, diesen\n\
+Geschenk Bowzacs, diesen\n\
 Ort verlassen. Ihre Macht\n\
 bleibt in meinen Händen!\n\
 Kein Wort über ihren\n\
@@ -865,12 +865,12 @@ Du ja einen Abfluß!!!"))
 DEFINE_DIALOG(DIALOG_066, 1, 5, 30, 200, _("\
 Hallo Zac, ich bin's,\n\
 Zaquette! Paß auf Dich auf!\n\
-Bowser wird versuchen,\n\
+Bowzac wird versuchen,\n\
 Dich mit seinem Feueratem\n\
 zu versengen.\n\
 Renne hinter ihn!\n\
 Versuche mit dem\n\
-[B]-Knopf Bowsers\n\
+[B]-Knopf Bowzacs\n\
 Schwanz zu packen und\n\
 ihn herumzuschleudern.\n\
 Bewege den Analog-Stick\n\
@@ -880,11 +880,11 @@ Du Dich drehst, desto\n\
 weiter wird Dein Wurf.\n\
 Benutze die [C]-Knöpfe, um\n\
 Dich zu orientieren. Du\n\
-mußt Bowser gegen eine\n\
+mußt Bowzac gegen eine\n\
 der Bomben am Rand der\n\
 Plattform werfen.\n\
 Drücke den [B]-Knopf, um\n\
-Bowser loszulassen und\n\
+Bowzac loszulassen und\n\
 in Richtung der Bombe\n\
 zu schleudern.\n\
 Viel Glück!!!"))
@@ -1003,7 +1003,7 @@ DEFINE_DIALOG(DIALOG_075, 1, 5, 30, 200, _("\
 Hilfe, Zac! Mein Schloss\n\
 befindet sich in großer\n\
 Gefahr. Ich weiß, daß der\n\
-widerliche Bowser seine\n\
+widerliche Bowzac seine\n\
 Hände im Spiel hat.\n\
 Er hat alle Türen des\n\
 Schlosses versiegelt. Nur\n\
@@ -1012,7 +1012,7 @@ Power-Sterne kann diese\n\
 Siegel brechen.\n\
 Aber es gibt einige\n\
 Geheimwege im Innern, die\n\
-Bowser nicht entdeckt\n\
+Bowzac nicht entdeckt\n\
 hat. Einer davon befindet\n\
 sich in diesem Raum.\n\
 Suche den Eingang und\n\
@@ -1026,7 +1026,7 @@ Wandgemälden finden,\n\
 manche jedoch an\n\
 geheimen Orten.\n\
 Sammle soviele Sterne\n\
-wie möglich, um Bowsers\n\
+wie möglich, um Bowzacs\n\
 Plan zu vereiteln.\n\
 Wir zählen auf Dich!\n\
 Viel Glück!!!"))
@@ -1059,7 +1059,7 @@ betreten.\n\
 Ach ja, fast hätte ich es\n\
 vergessen: Hier habe ich\n\
 etwas für Dich! Es hilft\n\
-Dir, Bowser zu besiegen."))
+Dir, Bowzac zu besiegen."))
 
 DEFINE_DIALOG(DIALOG_077, 1, 4, 150, 200, _("\
 Einst konnte man die Tür\n\
@@ -1114,10 +1114,10 @@ verlieren, findest Du die\n\
 Mütze in dem Gemälde, in\n\
 dem Du sie verloren hast.\n\
 Die Prinzessin wird\n\
-noch immer von Bowser\n\
+noch immer von Bowzac\n\
 gefangen gehalten. Rette\n\
 sie so schnell wie möglich.\n\
-Bowsers Schergen belagern\n\
+Bowzacs Schergen belagern\n\
 seit langer Zeit die\n\
 Welten der Gemälde und\n\
 Wände des Schlosses.\n\
@@ -1138,7 +1138,7 @@ DEFINE_DIALOG(DIALOG_084, 1, 5, 30, 200, _("\
 Hey, Du Rüpel, ich\n\
 bekomme ja blaue Flecken.\n\
 Laß mich sofort los!\n\
-Bowser hat mir diesen\n\
+Bowzac hat mir diesen\n\
 Stern geschenkt.\n\
 Er wäre ziemlich böse,\n\
 wenn er das wüßte, aber\n\
@@ -1393,7 +1393,7 @@ Ich verneige mein Haupt\n\
 vor Deiner Größe!\n\
 Aber Du mußt Dich\n\
 vorsehen!\n\
-Bowser wird nicht so\n\
+Bowzac wird nicht so\n\
 leicht zu besiegen sein.\n\
 Ich gebe Dir diesen\n\
 Stern, um Dir meine\n\
@@ -1572,14 +1572,14 @@ sehen. Die Prinzessin...\n\
 ich...und alle anderen\n\
 sind in den Wänden des\n\
 Schlosses gefangen.\n\
-Bowser hat die Sterne\n\
+Bowzac hat die Sterne\n\
 entwendet und benutzt\n\
 sie, um seine eigenen\n\
 Welten in den Gemälden\n\
 zu erschaffen.\n\
 Du mußt die Power-Sterne\n\
 finden. Mit ihrer Hilfe\n\
-kannst Du Bowsers Siegel\n\
+kannst Du Bowzacs Siegel\n\
 an den Türen des Schlosses\n\
 brechen.\n\
 Im Erdgeschoß gibt es\n\
@@ -1608,7 +1608,7 @@ kannst Du Dich in anderen\n\
 Welten umsehen."))
 
 DEFINE_DIALOG(DIALOG_135, 1, 5, 30, 200, _("\
-Bowser hat sich die\n\
+Bowzac hat sich die\n\
 Power-Sterne unter den\n\
 Nagel gerissen. In jeder\n\
 Welt hat er sechs Sterne\n\
@@ -1653,7 +1653,7 @@ Stampfattacke ausführst."))
 DEFINE_DIALOG(DIALOG_137, 1, 5, 30, 200, _("\
 Vielen Dank! Du hast\n\
 schon sehr viele Sterne\n\
-gesammelt und Bowser in\n\
+gesammelt und Bowzac in\n\
 ein höheres Stockwerk\n\
 verbannt.\n\
 Wußtest Du eigentlich,\n\
@@ -1697,7 +1697,7 @@ der Prinzessin im\n\
 1. Stock oder in\n\
 Wummps Festung im\n\
 Erdgeschoß der Vorhalle.\n\
-Halte Bowser auf und\n\
+Halte Bowzac auf und\n\
 rette uns und die\n\
 Power-Sterne.\n\
 Wir zählen auf Dich und\n\
@@ -1737,7 +1737,7 @@ verloren, oder?\n\
 Wenn ja, mußt Du den\n\
 Riesengeier mit einer\n\
 Stampfattacke besiegen!\n\
-Ach ja: Bowser hält sich\n\
+Ach ja: Bowzac hält sich\n\
 jetzt im Untergrund auf."))
 
 DEFINE_DIALOG(DIALOG_145, 1, 4, 150, 200, _("\
@@ -1756,7 +1756,7 @@ gesammelt. Jetzt kannst\n\
 Du das Geheimnis der\n\
 endlosen Treppe lüften.\n\
 Begib Dich zum finalen\n\
-Duell mit Bowser!"))
+Duell mit Bowzac!"))
 
 DEFINE_DIALOG(DIALOG_147, 1, 4, 30, 200, _("\
 Bevor Du weitergehst,\n\
@@ -1790,7 +1790,7 @@ DEFINE_DIALOG(DIALOG_149, 1, 5, 30, 200, _("\
 Willkommen auf der\n\
 Rutschbahn der Prinzessin.\n\
 Hier befindet sich ein\n\
-Stern, den Bowser nicht\n\
+Stern, den Bowzac nicht\n\
 entdeckt hat.\n\
 Drücke den Analog-Stick\n\
 nach vorne, um zu\n\
@@ -1935,7 +1935,7 @@ aber ich hatte die\n\
 Hoffnung schon fast\n\
 aufgegeben.\n\
 Ist es wahr? Du hast\n\
-Bowser besiegt und alle\n\
+Bowzac besiegt und alle\n\
 gestohlenen Power-Sterne\n\
 zurückerobert?\n\
 Unglaublich!!!\n\

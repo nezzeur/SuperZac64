@@ -59,22 +59,22 @@ ALIGNED8 static const u8 inside_castle_seg7_texture_07007800[] = {
 
 // 0x07008000 - 0x07008800
 ALIGNED8 static const u8 inside_castle_seg7_texture_07008000[] = {
-#include "levels/castle_inside/12.rgba16.inc.c"
+#include "levels/castle_inside/zac_bowser_portrait_0_custom.rgba16.inc.c"
 };
 
 // 0x07008800 - 0x07009000
 ALIGNED8 static const u8 inside_castle_seg7_texture_07008800[] = {
-#include "levels/castle_inside/13.rgba16.inc.c"
+#include "levels/castle_inside/zac_bowser_portrait_1_custom.rgba16.inc.c"
 };
 
 // 0x07009000 - 0x07009800
 ALIGNED8 static const u8 inside_castle_seg7_texture_07009000[] = {
-#include "levels/castle_inside/14.rgba16.inc.c"
+#include "levels/castle_inside/zac_bowser_portrait_2_custom.rgba16.inc.c"
 };
 
 // 0x07009800 - 0x0700A000
 ALIGNED8 static const u8 inside_castle_seg7_texture_07009800[] = {
-#include "levels/castle_inside/15.rgba16.inc.c"
+#include "levels/castle_inside/zac_bowser_portrait_3_custom.rgba16.inc.c"
 };
 
 // 0x0700A000 - 0x0700A800

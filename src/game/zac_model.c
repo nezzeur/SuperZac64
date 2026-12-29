@@ -96,7 +96,7 @@ struct ZacLook {
 };
 
 // Finds where the light comes from in the space of a matrix that is relative to the camera.
-static void zac_compute_light(Vec3f light, Mat4 mtx) {
+void zac_compute_light(Vec3f light, Mat4 mtx) {
     static const f32 sLight[] = { -0.35f, 0.65f, 0.68f };
     s32 i;
 

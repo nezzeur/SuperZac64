@@ -20,7 +20,7 @@ DEFINE_DIALOG(DIALOG_000, 1, 6, 30, 200, _("\
 Wow! You're smack in the\n\
 middle of the battlefield.\n\
 You'll find the Power\n\
-Stars that Bowser stole\n\
+Stars that Bowzac stole\n\
 inside the painting\n\
 worlds.\n\
 First, talk to the\n\
@@ -496,7 +496,7 @@ Stars, for they hold the\n\
 power of the castle in\n\
 their glow.\n\
 They were a gift from\n\
-Bowser, the Koopa King\n\
+Bowzac, the Koopa King\n\
 himself, and they lie well\n\
 hidden within my realm.\n\
 Not a whisper of their\n\
@@ -840,7 +840,7 @@ are underwater."))
 
 DEFINE_DIALOG(DIALOG_066, 1, 5, 30, 200, _("\
 Zac, it's Zaquette!\n\
-Please be careful! Bowser\n\
+Please be careful! Bowzac\n\
 is so wicked! He will try\n\
 to burn you with his\n\
 horrible flame breath.\n\
@@ -856,11 +856,11 @@ the farther he'll fly.\n\
 \n\
 Use the [C] Buttons to look\n\
 around, Zac. You have\n\
-to throw Bowser into one\n\
+to throw Bowzac into one\n\
 of the bombs in the four\n\
 corners.\n\
 Aim well, then press [B]\n\
-again to launch Bowser.\n\
+again to launch Bowzac.\n\
 Good luck, Zac! Our\n\
 fate is in your hands."))
 
@@ -979,17 +979,17 @@ ledge to climb up quickly."))
 DEFINE_DIALOG(DIALOG_075, 1, 5, 30, 200, _("\
 Zac!! My castle is in\n\
 great peril. I know that\n\
-Bowser is the cause...and\n\
+Bowzac is the cause...and\n\
 I know that only you can\n\
 stop him!\n\
 The doors in the castle\n\
 that have been sealed by\n\
-Bowser can be opened only\n\
+Bowzac can be opened only\n\
 with Star Power.\n\
 \n\
 But there are secret\n\
 paths in the castle,\n\
-paths that Bowser hasn't\n\
+paths that Bowzac hasn't\n\
 found.\n\
 \n\
 One of those paths is in\n\
@@ -1013,7 +1013,7 @@ Thanks to the power of\n\
 the Stars, life is\n\
 returning to the castle.\n\
 Please, Zac, you have\n\
-to give Bowser the boot!\n\
+to give Bowzac the boot!\n\
 \n\
 Here, let me tell you a\n\
 little something about the\n\
@@ -1084,7 +1084,7 @@ Please, Zac, you have\n\
 to help her! Did you know\n\
 that there are enemy\n\
 worlds inside the walls?\n\
-Yup. It's true. Bowser's\n\
+Yup. It's true. Bowzac's\n\
 troops are there, too.\n\
 Oh, here, take this. I've\n\
 been keeping it for you."))
@@ -1106,7 +1106,7 @@ It's mine. Finders,\n\
 keepers, losers...\n\
 Late, late, late...\n\
 Ouch! Take it then! A\n\
-gift from Bowser, it was.\n\
+gift from Bowzac, it was.\n\
 Now let me be! I have a\n\
 date! I cannot be late\n\
 for tea!"))
@@ -1207,7 +1207,7 @@ animal, stand right in\n\
 front of it.\n\
 Please recover the Stars\n\
 that were stolen by\n\
-Bowser in this course."))
+Bowzac in this course."))
 
 DEFINE_DIALOG(DIALOG_096, 1, 4, 30, 200, _("\
 The path is narrow here.\n\
@@ -1395,7 +1395,7 @@ You might be fast enough\n\
 to ground me, but you'll\n\
 have to pick up the pace\n\
 if you want to take King\n\
-Bowser by the tail.\n\
+Bowzac by the tail.\n\
 Methinks my troops could\n\
 learn a lesson from you!\n\
 Here is your Star, as I\n\
@@ -1581,7 +1581,7 @@ well, everybody...we're all\n\
 trapped inside the castle\n\
 walls.\n\
 \n\
-Bowser has stolen the\n\
+Bowzac has stolen the\n\
 castle's Stars, and he's\n\
 using their power to\n\
 create his own world in\n\
@@ -1591,13 +1591,13 @@ Please recover the Power\n\
 Stars! As you find them,\n\
 you can use their power\n\
 to open the doors that\n\
-Bowser has sealed.\n\
+Bowzac has sealed.\n\
 \n\
 There are four rooms on\n\
 the first floor. Start in\n\
 the one with the painting\n\
 of Bob-omb inside. It's\n\
-the only room that Bowser\n\
+the only room that Bowzac\n\
 hasn't sealed.\n\
 When you collect eight\n\
 Power Stars, you'll be\n\
@@ -1623,7 +1623,7 @@ We're all waiting for\n\
 your help!"))
 
 DEFINE_DIALOG(DIALOG_135, 1, 5, 30, 200, _("\
-It was Bowser who stole\n\
+It was Bowzac who stole\n\
 the Stars. I saw him with\n\
 my own eyes!\n\
 \n\
@@ -1652,7 +1652,7 @@ I'll bet you'll have us out\n\
 of here in no time!\n\
 \n\
 Be careful, though.\n\
-Bowser and his band\n\
+Bowzac and his band\n\
 wrote the book on 『bad.』\n\
 Take my advice: When you\n\
 need to recover from\n\
@@ -1680,7 +1680,7 @@ Thanks, Zac! The castle\n\
 is recovering its energy\n\
 as you retrieve Power\n\
 Stars, and you've chased\n\
-Bowser right out of here,\n\
+Bowzac right out of here,\n\
 on to some area ahead.\n\
 Oh, by the by, are you\n\
 collecting coins? Special\n\
@@ -1720,7 +1720,7 @@ on the second floor and\n\
 the room with the\n\
 painting of Whomp's\n\
 Fortress on Floor 1.\n\
-Bowser's troops are still\n\
+Bowzac's troops are still\n\
 gaining power, so you\n\
 can't give up. Save us,\n\
 Zac! Keep searching for\n\
@@ -1742,7 +1742,7 @@ DEFINE_DIALOG(DIALOG_143, 1, 6, 150, 200, _("\
 You've recovered eight of\n\
 the Power Stars! Now you\n\
 can open the door with\n\
-the big Star! But Bowser\n\
+the big Star! But Bowzac\n\
 is just ahead...can you\n\
 hear the Princess calling?"))
 
@@ -1759,7 +1759,7 @@ lose your hat, did you?\n\
 If you did, you'll have to\n\
 stomp on the condor to\n\
 get it back!\n\
-They say that Bowser has\n\
+They say that Bowzac has\n\
 sneaked out of the sea\n\
 and into the underground.\n\
 Have you finally\n\
@@ -1769,7 +1769,7 @@ DEFINE_DIALOG(DIALOG_145, 1, 6, 150, 200, _("\
 You've recovered 50\n\
 Power Stars! Now you can\n\
 open the Star Door on the\n\
-third floor. Bowser's\n\
+third floor. Bowzac's\n\
 there, you know.\n\
 \n\
 Oh! You've found all of\n\
@@ -1786,7 +1786,7 @@ You've found 70 Power\n\
 Stars! The mystery of the\n\
 endless stairs is solved,\n\
 thanks to you--and is\n\
-Bowser ever upset! Now,\n\
+Bowzac ever upset! Now,\n\
 on to the final bout!"))
 
 DEFINE_DIALOG(DIALOG_147, 1, 5, 30, 200, _("\
@@ -1830,7 +1830,7 @@ Welcome to\n\
 Princess Zaquette's\n\
 secret slide!\n\
 There's a Star hidden\n\
-here that Bowser couldn't\n\
+here that Bowzac couldn't\n\
 find.\n\
 When you slide, press\n\
 forward to speed up,\n\
@@ -1908,7 +1908,7 @@ Thanks to the power of\n\
 the Stars, life is\n\
 returning to the castle.\n\
 Please, Zac, you have\n\
-to give Bowser the boot!\n\
+to give Bowzac the boot!\n\
 \n\
 Here, let me tell you a\n\
 little something about the\n\
@@ -1990,7 +1990,7 @@ see you if I waited here,\n\
 but I'd just about given\n\
 up hope!\n\
 Is it true? Have you\n\
-really beaten Bowser? And\n\
+really beaten Bowzac? And\n\
 restored the Stars to the\n\
 castle?\n\
 And saved the Princess?\n\

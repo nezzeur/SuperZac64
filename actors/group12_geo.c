@@ -6,6 +6,7 @@
 
 #include "common1.h"
 #include "group12.h"
+#include "game/zac_model.h"
 
 #include "bowser_flame/geo.inc.c"
 #include "impact_ring/geo.inc.c"

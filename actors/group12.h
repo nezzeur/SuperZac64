@@ -12,9 +12,8 @@ extern const Gfx bomb_seg6_dl_0605A8A8[];
 extern const Gfx bomb_seg6_dl_0605A9C0[];
 
 // bowser
-extern const GeoLayout bowser_geo_0000D8[];
-extern const GeoLayout bowser_geo_000424[];
-extern const GeoLayout bowser_geo_000770[];
+extern const GeoLayout zac_bowser_geo_body[];
+extern const GeoLayout zac_bowser_geo_with_shadow[];
 extern const GeoLayout bowser_shadow_geo[];
 extern const GeoLayout bowser_geo[];
 extern const GeoLayout bowser2_geo[];

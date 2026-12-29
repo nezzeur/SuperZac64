@@ -10,7 +10,7 @@ d'un champ de bataille!\n\
 Vous trouverez dans les\n\
 mondes au milieu des\n\
 tableaux les étoiles que\n\
-Bowser a dérobées...\n\
+Bowzac a dérobées...\n\
 \n\
 \n\
 Tout d'abord, parlez au\n\
@@ -515,7 +515,7 @@ Personne ne pourra me\n\
 voler mes étoiles de\n\
 puissance! Elles m'ont été\n\
 offertes par le grand\n\
-Bowser en personne.\n\
+Bowzac en personne.\n\
 Je ne dirai jamais où\n\
 elles se trouvent, mais\n\
 voici un indice:\n\
@@ -919,7 +919,7 @@ sous l'eau."))
 
 DEFINE_DIALOG(DIALOG_066, 1, 6, 30, 200, _("\
 Zac! Fais attention:\n\
-Bowser est un gros\n\
+Bowzac est un gros\n\
 vicieux! Il va tenter de\n\
 te brûler les fesses avec\n\
 son souffle de feu!\n\
@@ -944,12 +944,12 @@ très loin.\n\
 \n\
 Utilise les boutons [C] pour\n\
 regarder autour de toi.\n\
-Tu dois jeter Bowser sur\n\
+Tu dois jeter Bowzac sur\n\
 une des bombes...\n\
 \n\
 \n\
 Vise bien! Appuie sur [B]\n\
-pour lancer Bowser.\n\
+pour lancer Bowzac.\n\
 Bonne chance, Zac!\n\
 Tu en auras besoin...\n\
 \n\
@@ -1076,21 +1076,21 @@ vite."))
 
 DEFINE_DIALOG(DIALOG_075, 1, 5, 30, 200, _("\
 Zac! Mon château est\n\
-en danger, et Bowser en\n\
+en danger, et Bowzac en\n\
 est le responsable...\n\
 Toi seul peut contrecarrer\n\
 ses plans diaboliques!\n\
 Les portes du château ont\n\
-été scellées par Bowser et\n\
+été scellées par Bowzac et\n\
 ne peuvent être ouvertes\n\
 qu'à l'aide du pouvoir des\n\
 étoiles...\n\
-Bowser a caché les étoiles\n\
+Bowzac a caché les étoiles\n\
 de puissance dans les\n\
 tableaux et les murs du\n\
 château.\n\
 \n\
-Mais Bowser n'a pas\n\
+Mais Bowzac n'a pas\n\
 découvert tous les\n\
 passages secrets du\n\
 château.\n\
@@ -1117,7 +1117,7 @@ Grâce au pouvoir des\n\
 revient à la vie...\n\
 Je t'en prie Zac,\n\
 botte les fesses du\n\
-vilain Bowser pas beau!\n\
+vilain Bowzac pas beau!\n\
 As-tu visité la pièce du\n\
 château dans laquelle un\n\
 grand miroir est au mur?\n\
@@ -1195,7 +1195,7 @@ Tu dois absolument l'aider\n\
 mon gros Zac! Savais-\n\
 tu qu'il existe des\n\
 mondes dans les murs?\n\
-Les sbires du Bowser pas\n\
+Les sbires du Bowzac pas\n\
 beau y font régner la\n\
 terreur!\n\
 \n\
@@ -1331,7 +1331,7 @@ vous devez vous tenir en\n\
 face de lui ou elle.\n\
 \n\
 Retrouvez vite les étoiles\n\
-que Bowser a caché dans\n\
+que Bowzac a caché dans\n\
 ce niveau!"))
 
 DEFINE_DIALOG(DIALOG_096, 1, 5, 30, 200, _("\
@@ -1541,7 +1541,7 @@ Battu par un tout petit\n\
 bonhomme de rien du tout!\n\
 Mais cela ne sera pas\n\
 aussi facile contre le\n\
-grand Bowser!\n\
+grand Bowzac!\n\
 Oh que non!\n\
 Tiens, voici l'étoile.\n\
 Dette de jeu...\n\
@@ -1583,7 +1583,7 @@ doigts!\n\
 Allez, à bientôt! GWA HA!"))
 
 DEFINE_DIALOG(DIALOG_120, 1, 3, 30, 200, _("\
-Moi? Le grand Bowser?\n\
+Moi? Le grand Bowzac?\n\
 Vaincu? Non, non!\n\
 Ça ne compte pas!\n\
 Je dormais! Tu as triché!\n\
@@ -1746,7 +1746,7 @@ te voir!\n\
 La Princesse, comme nous\n\
 tous, a été emprisonnée\n\
 dans les murs du château.\n\
-Bowser a volé les étoiles\n\
+Bowzac a volé les étoiles\n\
 du château, et il utilise\n\
 leur puissance pour se\n\
 créer un monde dans les\n\
@@ -1756,7 +1756,7 @@ Je t'en prie, retrouve les\n\
 étoiles de puissance!\n\
 Grâce à elles, tu pourras\n\
 ouvrir les portes du\n\
-château que Bowser a\n\
+château que Bowzac a\n\
 fermées...\n\
 Il existe quatre pièces\n\
 au rez-de-chaussée.\n\
@@ -1764,7 +1764,7 @@ Commence par celle dans\n\
 laquelle tu trouveras le\n\
 tableau représentant des\n\
 Bob-ombs...\n\
-Bowser a oublié de fermer\n\
+Bowzac a oublié de fermer\n\
 cette porte. Lorsque tu\n\
 auras récupéré 8 étoiles,\n\
 va ouvrir la porte avec la\n\
@@ -1793,7 +1793,7 @@ possible, mon mignon petit\n\
 Zac en sucre..."))
 
 DEFINE_DIALOG(DIALOG_135, 1, 6, 30, 200, _("\
-Bowser a volé les étoiles!\n\
+Bowzac a volé les étoiles!\n\
 Je l'ai vu!\n\
 De mes propres yeux!\n\
 Il faut que tu nous\n\
@@ -1822,7 +1822,7 @@ Whoa!!! Tu as déjà\n\
 récupéré autant d'étoiles?\n\
 Incroyable! T'es fort, toi!\n\
 Mais fais attention:\n\
-Bowser et ses sbires sont\n\
+Bowzac et ses sbires sont\n\
 des durs à cuire...\n\
 N'oublie pas de récupérer\n\
 des pièces pour regagner\n\
@@ -1852,7 +1852,7 @@ toucher le sol..."))
 DEFINE_DIALOG(DIALOG_137, 1, 5, 30, 200, _("\
 Merci Zac!\n\
 Grâce à tes étoiles de\n\
-puissance, Bowser est allé\n\
+puissance, Bowzac est allé\n\
 se réfugier dans une\n\
 autre partie du château!\n\
 Au fait, savais-tu qu'une\n\
@@ -1905,7 +1905,7 @@ Essayez aussi celle menant\n\
 au tableau de la\n\
 Forteresse de Whomp,\n\
 au rez-de-chaussée...\n\
-Les troupes de Bowser\n\
+Les troupes de Bowzac\n\
 sont encore nombreuses!\n\
 Il faut les arrêter à tout\n\
 prix! Courage..."))
@@ -1959,7 +1959,7 @@ dans le desert, allez\n\
 botter le croupion du\n\
 vilain vautour...\n\
 \n\
-On dit que Bowser s'est\n\
+On dit que Bowzac s'est\n\
 réfugié dans les\n\
 profondeurs de l'océan...\n\
 L'avez-vous rencontré?"))
@@ -1987,7 +1987,7 @@ Vous avez récupéré 70\n\
 Désormais, vous pouvez\n\
 accéder en haut de\n\
 『l'escalier sans fin』...\n\
-Le terrible Bowser vous y\n\
+Le terrible Bowzac vous y\n\
 attend...\n\
 Etes-vous prêt à\n\
 l'affronter?"))
@@ -2030,7 +2030,7 @@ DEFINE_DIALOG(DIALOG_149, 1, 5, 30, 200, _("\
 Voici la Glissade Secrète\n\
 de la Princesse Zaquette!\n\
 Vous y trouverez une\n\
-étoile secrète que Bowser\n\
+étoile secrète que Bowzac\n\
 n'a pas pu voler...\n\
 Pendant que vous\n\
 glisserez, appuyez vers\n\
@@ -2109,7 +2109,7 @@ Grâce au pouvoir des\n\
 étoiles, le château revient\n\
 peu à peu à la vie...\n\
 Je t'en prie Zac,\n\
-va affronter Bowser!\n\
+va affronter Bowzac!\n\
 Connais-tu la salle du\n\
 miroir? Fais attention à\n\
 tout ce qui n'a pas de\n\
@@ -2181,7 +2181,7 @@ On m'a dit de t'attendre\n\
 ici, mais je commençais\n\
 à perdre espoir...\n\
 Alors c'est vrai? Tu as\n\
-battu Bowser? Encore une\n\
+battu Bowzac? Encore une\n\
 fois? Il n'abandonne\n\
 jamais ce gros reptile...\n\
 Tu as récupéré toutes les\n\
