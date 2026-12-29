@@ -1231,6 +1231,9 @@ static void apply_landing_splat(struct MarioState *m) {
         } else if (strength < 0.35f) {
             strength = 0.35f;
         }
+        if (m->action == ACT_ZAC_BOUNCE_LAND) {
+            strength = 1.0f - 0.2f * m->actionArg;
+        }
         sSplatStrength = strength;
         sSplatFrame = 0;
     }

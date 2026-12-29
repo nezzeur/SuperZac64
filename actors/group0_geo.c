@@ -5,6 +5,7 @@
 #include "make_const_nonconst.h"
 
 #include "game/zac_model.h"
+#include "game/zac_shockwave.h"
 
 #include "common1.h"
 #include "group0.h"

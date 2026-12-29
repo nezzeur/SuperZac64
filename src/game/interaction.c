@@ -216,6 +216,8 @@ u32 determine_interaction(struct MarioState *m, struct Object *o) {
             if (m->vel[1] < 0.0f && m->actionState == 0) {
                 interaction = INT_GROUND_POUND_OR_TWIRL;
             }
+        } else if (action == ACT_ZAC_BOUNCE || action == ACT_ZAC_BOUNCE_LAND) {
+            interaction = INT_FAST_ATTACK_OR_SHELL;
         } else if (action == ACT_SLIDE_KICK || action == ACT_SLIDE_KICK_SLIDE) {
             interaction = INT_SLIDE_KICK;
         } else if (action & ACT_FLAG_RIDING_SHELL) {

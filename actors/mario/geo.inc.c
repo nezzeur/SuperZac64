@@ -1917,6 +1917,7 @@ const GeoLayout mario_geo[] = {
          GEO_ASM(0, geo_mirror_mario_backface_culling),
          GEO_ASM(0, geo_mirror_mario_set_alpha),
          GEO_BRANCH(1, zac_geo_body),
+         GEO_ASM(0, geo_zac_shockwave),
          GEO_ASM(1, geo_mirror_mario_backface_culling),
       GEO_CLOSE_NODE(),
    GEO_CLOSE_NODE(),

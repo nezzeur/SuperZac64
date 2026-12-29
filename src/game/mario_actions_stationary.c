@@ -17,6 +17,7 @@
 #include "sound_init.h"
 #include "surface_terrains.h"
 #include "thread6.h"
+#include "zac_shockwave.h"
 
 s32 check_common_idle_cancels(struct MarioState *m) {
     mario_drop_held_object(m);
@@ -1052,6 +1053,11 @@ s32 act_ground_pound_land(struct MarioState *m) {
 
     if (m->input & INPUT_ABOVE_SLIDE) {
         return set_mario_action(m, ACT_BUTT_SLIDE, 0);
+    }
+
+    // Wait until the splat is over before bouncing.
+    if (m->prevAction == ACT_GROUND_POUND && ++m->actionTimer == 5 && zac_try_bounce(m, 0)) {
+        return TRUE;
     }
 
     landing_step(m, MARIO_ANIM_GROUND_POUND_LANDING, ACT_BUTT_SLIDE_STOP);

@@ -14,6 +14,7 @@
 #include "thread6.h"
 #include "pc/configfile.h"
 #include "pc/cheats.h"
+#include "zac_shockwave.h"
 
 struct LandingAction {
     s16 numFrames;
@@ -1974,6 +1975,32 @@ s32 check_common_moving_cancels(struct MarioState *m) {
     return FALSE;
 }
 
+// Landing of a bounce after a ground pound. actionArg is the number of the bounce.
+s32 act_zac_bounce_land(struct MarioState *m) {
+    if (m->input & INPUT_OFF_FLOOR) {
+        return set_mario_action(m, ACT_FREEFALL, 0);
+    }
+
+    if (m->input & INPUT_ABOVE_SLIDE) {
+        return set_mario_action(m, ACT_BUTT_SLIDE, 0);
+    }
+
+    if (++m->actionTimer == 5 && zac_try_bounce(m, m->actionArg)) {
+        return TRUE;
+    }
+
+    mario_set_forward_vel(m, m->forwardVel * 0.7f);
+    if (perform_ground_step(m) == GROUND_STEP_LEFT_GROUND) {
+        return set_mario_action(m, ACT_FREEFALL, 0);
+    }
+
+    set_mario_animation(m, MARIO_ANIM_GROUND_POUND_LANDING);
+    if (is_anim_at_end(m)) {
+        return set_mario_action(m, ACT_BUTT_SLIDE_STOP, 0);
+    }
+    return FALSE;
+}
+
 s32 mario_execute_moving_action(struct MarioState *m) {
     s32 cancel;
 
@@ -2022,6 +2049,7 @@ s32 mario_execute_moving_action(struct MarioState *m) {
         case ACT_HOLD_FREEFALL_LAND:       cancel = act_hold_freefall_land(m);       break;
         case ACT_TRIPLE_JUMP_LAND:         cancel = act_triple_jump_land(m);         break;
         case ACT_BACKFLIP_LAND:            cancel = act_backflip_land(m);            break;
+        case ACT_ZAC_BOUNCE_LAND:          cancel = act_zac_bounce_land(m);          break;
         case ACT_QUICKSAND_JUMP_LAND:      cancel = act_quicksand_jump_land(m);      break;
         case ACT_HOLD_QUICKSAND_JUMP_LAND: cancel = act_hold_quicksand_jump_land(m); break;
         case ACT_LONG_JUMP_LAND:           cancel = act_long_jump_land(m);           break;

@@ -12,6 +12,7 @@
 #include "level_update.h"
 #include "mario.h"
 #include "mario_step.h"
+#include "zac_shockwave.h"
 #include "save_file.h"
 #include "thread6.h"
 #ifdef BETTERCAMERA
@@ -949,6 +950,7 @@ s32 act_ground_pound(struct MarioState *m) {
                 if (!check_fall_damage(m, ACT_HARD_BACKWARD_GROUND_KB)) {
                     m->particleFlags |= PARTICLE_MIST_CIRCLE | PARTICLE_HORIZONTAL_STAR;
                     set_mario_action(m, ACT_GROUND_POUND_LAND, 0);
+                    zac_spawn_shockwave(m, 0);
                 }
             }
             set_camera_shake_from_hit(SHAKE_GROUND_POUND);
@@ -2111,6 +2113,29 @@ s32 check_common_airborne_cancels(struct MarioState *m) {
     return FALSE;
 }
 
+// Bounce after a ground pound. actionArg is the number of the bounce, from 1.
+s32 act_zac_bounce(struct MarioState *m) {
+    u32 bounce = m->actionArg;
+
+    if (m->input & INPUT_B_PRESSED) {
+        return set_mario_action(m, ACT_DIVE, 0);
+    }
+
+    if (m->input & INPUT_Z_PRESSED) {
+        return set_mario_action(m, ACT_GROUND_POUND, 0);
+    }
+
+    common_air_action_step(m, ACT_ZAC_BOUNCE_LAND, MARIO_ANIM_GROUND_POUND, 0);
+
+    if (m->action == ACT_ZAC_BOUNCE_LAND) {
+        m->actionArg = bounce;
+        play_mario_heavy_landing_sound(m, SOUND_ACTION_TERRAIN_HEAVY_LANDING);
+        m->particleFlags |= PARTICLE_MIST_CIRCLE | PARTICLE_HORIZONTAL_STAR;
+        zac_spawn_shockwave(m, bounce);
+    }
+    return FALSE;
+}
+
 s32 mario_execute_airborne_action(struct MarioState *m) {
     u32 cancel;
 
@@ -2141,6 +2166,7 @@ s32 mario_execute_airborne_action(struct MarioState *m) {
         case ACT_RIDING_SHELL_JUMP:
         case ACT_RIDING_SHELL_FALL:    cancel = act_riding_shell_air(m);     break;
         case ACT_DIVE:                 cancel = act_dive(m);                 break;
+        case ACT_ZAC_BOUNCE:           cancel = act_zac_bounce(m);           break;
         case ACT_AIR_THROW:            cancel = act_air_throw(m);            break;
         case ACT_BACKWARD_AIR_KB:      cancel = act_backward_air_kb(m);      break;
         case ACT_FORWARD_AIR_KB:       cancel = act_forward_air_kb(m);       break;
