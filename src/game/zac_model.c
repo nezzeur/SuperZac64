@@ -50,9 +50,13 @@ Gfx *geo_zac_capture_part(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
 
 // Transforms from the bind pose to the space of the root matrix.
 static void zac_compute_skin_matrices(f32 skin[ZAC_PARTS][4][3], Mat4 root) {
-    f32 scaleSq = root[0][0] * root[0][0] + root[0][1] * root[0][1] + root[0][2] * root[0][2];
+    f32 scaleSq[3]; // per axis, since squishing scales them differently
     f32 rel[4][3];
     s32 p, i, j, k;
+
+    for (j = 0; j < 3; j++) {
+        scaleSq[j] = root[j][0] * root[j][0] + root[j][1] * root[j][1] + root[j][2] * root[j][2];
+    }
 
     for (p = 0; p < ZAC_PARTS; p++) {
         for (i = 0; i < 4; i++) {
@@ -60,7 +64,7 @@ static void zac_compute_skin_matrices(f32 skin[ZAC_PARTS][4][3], Mat4 root) {
                 rel[i][j] = 0.0f;
                 for (k = 0; k < 3; k++) {
                     f32 value = sPartMatrices[p][i][k] - (i == 3 ? root[3][k] : 0.0f);
-                    rel[i][j] += value * root[j][k] / scaleSq;
+                    rel[i][j] += value * root[j][k] / scaleSq[j];
                 }
             }
         }

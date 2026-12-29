@@ -1210,6 +1210,43 @@ u8 sSquishScaleOverTime[16] = { 0x46, 0x32, 0x32, 0x3C, 0x46, 0x50, 0x50, 0x3C,
                                 0x28, 0x14, 0x14, 0x1E, 0x32, 0x3C, 0x3C, 0x28 };
 
 /**
+ * Splats Mario's model on the ground when he lands, then lets it bounce back
+ * past its normal height. Ground pounds and long falls flatten it the most.
+ * This is only visual, the hitbox does not change.
+ */
+static void apply_landing_splat(struct MarioState *m) {
+    static const f32 sSplatHeights[] = { 0.70f, 0.45f, 0.35f, 0.45f, 0.70f, 1.00f,
+                                         1.20f, 1.25f, 1.15f, 1.00f, 0.92f, 0.97f };
+    static u32 sSplatFrame = ARRAY_COUNT(sSplatHeights);
+    static f32 sSplatStrength = 0.0f;
+    static s32 sWasAirborne = FALSE;
+
+    u32 group = m->action & ACT_GROUP_MASK;
+
+    if (sWasAirborne && (group == ACT_GROUP_STATIONARY || group == ACT_GROUP_MOVING)) {
+        f32 strength = (m->peakHeight - m->pos[1]) / 1000.0f;
+
+        if (m->action == ACT_GROUND_POUND_LAND || strength > 1.0f) {
+            strength = 1.0f;
+        } else if (strength < 0.35f) {
+            strength = 0.35f;
+        }
+        sSplatStrength = strength;
+        sSplatFrame = 0;
+    }
+    sWasAirborne = (group == ACT_GROUP_AIRBORNE);
+
+    if (sSplatFrame < ARRAY_COUNT(sSplatHeights)) {
+        f32 height = 1.0f + (sSplatHeights[sSplatFrame++] - 1.0f) * sSplatStrength;
+        f32 width = 1.0f / sqrtf(height); // keep the same volume
+
+        m->marioObj->header.gfx.scale[0] *= width;
+        m->marioObj->header.gfx.scale[1] *= height;
+        m->marioObj->header.gfx.scale[2] *= width;
+    }
+}
+
+/**
  * Applies the squish to Mario's model via scaling.
  */
 void squish_mario_model(struct MarioState *m) {
@@ -1231,7 +1268,8 @@ void squish_mario_model(struct MarioState *m) {
             else {
                 vec3f_set(m->marioObj->header.gfx.scale, 1.0f, 1.0f, 1.0f);
             }
-            
+
+            apply_landing_splat(m);
         }
         // If timer is less than 16, rubber-band Mario's size scale up and down.
         else if (m->squishTimer <= 16) {
