@@ -13,6 +13,7 @@
 #include "rendering_graph_node.h"
 #include "sound_init.h"
 #include "zac_model.h"
+#include "zac_physics.h"
 
 /*
  * Draws Zac in place of Mario. While the geo layout walks Mario's animated
@@ -28,6 +29,7 @@ enum ZacMaterial { ZAC_MATERIAL_SKIN, ZAC_MATERIAL_PLAIN, ZAC_MATERIAL_EYES, ZAC
 
 enum ZacCap { ZAC_CAP_ON, ZAC_CAP_OFF, ZAC_CAP_IN_HAND };
 
+#define ZAC_PART_LEFT_HAND 5
 #define ZAC_PART_RIGHT_HAND 8
 
 struct ZacVertex {
@@ -269,6 +271,24 @@ static s32 zac_eyes_are_shut(struct MarioBodyState *bodyState, s32 index) {
     return bodyState->eyeState == MARIO_EYES_CLOSED || bodyState->eyeState == MARIO_EYES_DEAD;
 }
 
+// Leans the body and stretches the arms. x is sideways, y is up and z is forward.
+static void zac_bend_skin(f32 skin[ZAC_PARTS][4][3]) {
+    s32 p, i;
+
+    for (p = 0; p < ZAC_PARTS; p++) {
+        for (i = 0; i < 4; i++) {
+            skin[p][i][0] += gZacGoo.leanX * skin[p][i][1];
+            skin[p][i][2] += gZacGoo.leanZ * skin[p][i][1];
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        s32 hand = i == 0 ? ZAC_PART_RIGHT_HAND : ZAC_PART_LEFT_HAND;
+
+        skin[hand - 1][3][2] += gZacGoo.armReach[i] * 0.5f;
+        skin[hand][3][2] += gZacGoo.armReach[i];
+    }
+}
+
 Gfx *geo_zac_render(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
     struct GraphNodeGenerated *asGenerated = (struct GraphNodeGenerated *) node;
     struct MarioBodyState *bodyState = &gBodyStates[asGenerated->parameter];
@@ -286,6 +306,7 @@ Gfx *geo_zac_render(s32 callContext, struct GraphNode *node, Mat4 *mtx) {
     asGenerated->fnNode.node.flags = (asGenerated->fnNode.node.flags & 0xFF) | (layer << 8);
 
     zac_compute_skin_matrices(skin, sZacInvBind, sPartMatrices, ZAC_PARTS, *mtx);
+    zac_bend_skin(skin);
     mtxf_identity(identity);
 
     look.metal = (bodyState->modelState & MODEL_STATE_METAL) != 0;

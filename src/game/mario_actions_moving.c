@@ -14,6 +14,7 @@
 #include "thread6.h"
 #include "pc/configfile.h"
 #include "pc/cheats.h"
+#include "zac_physics.h"
 #include "zac_shockwave.h"
 
 struct LandingAction {
@@ -437,6 +438,9 @@ s32 update_decelerating_speed(struct MarioState *m) {
 }
 
 void update_walking_speed(struct MarioState *m) {
+    s32 turnSpeed = 0x800;
+    f32 acceleration = 1.1f;
+    f32 accelerationDivisor = 43.0f;
     f32 maxTargetSpeed;
     f32 targetSpeed;
 
@@ -448,14 +452,22 @@ void update_walking_speed(struct MarioState *m) {
 
     targetSpeed = m->intendedMag < maxTargetSpeed ? m->intendedMag : maxTargetSpeed;
 
+    // Zac is heavier to start and to turn, but ends up faster.
+    if (zac_physics_enabled()) {
+        targetSpeed *= 1.18f;
+        turnSpeed = 0x680;
+        acceleration = 0.95f;
+        accelerationDivisor = 60.0f;
+    }
+
     if (m->quicksandDepth > 10.0f) {
         targetSpeed *= 6.25 / m->quicksandDepth;
     }
 
     if (m->forwardVel <= 0.0f) {
-        m->forwardVel += 1.1f;
+        m->forwardVel += acceleration;
     } else if (m->forwardVel <= targetSpeed) {
-        m->forwardVel += 1.1f - m->forwardVel / 43.0f;
+        m->forwardVel += acceleration - m->forwardVel / accelerationDivisor;
     } else if (m->floor->normal.y >= 0.95f) {
         m->forwardVel -= 1.0f;
     }
@@ -470,7 +482,7 @@ void update_walking_speed(struct MarioState *m) {
         m->faceAngle[1] = m->intendedYaw;
     }
     else {
-         m->faceAngle[1] = m->intendedYaw - approach_s32((s16)(m->intendedYaw - m->faceAngle[1]), 0, 0x800, 0x800);
+         m->faceAngle[1] = m->intendedYaw - approach_s32((s16)(m->intendedYaw - m->faceAngle[1]), 0, turnSpeed, turnSpeed);
     }        
     apply_slope_accel(m);
 }
@@ -864,6 +876,7 @@ s32 act_move_punching(struct MarioState *m) {
     m->actionState = 1;
 
     mario_update_punch_sequence(m);
+    zac_stretch_punch(m);
 
     if (m->forwardVel >= 0.0f) {
         apply_slope_decel(m, 0.5f);
@@ -991,7 +1004,7 @@ s32 act_turning_around(struct MarioState *m) {
         return set_mario_action(m, ACT_WALKING, 0);
     }
 
-    if (apply_slope_decel(m, 2.0f)) {
+    if (apply_slope_decel(m, zac_physics_enabled() ? 1.5f : 2.0f)) {
         return begin_walking_action(m, 8.0f, ACT_FINISH_TURNING_AROUND, 0);
     }
 
@@ -1056,7 +1069,7 @@ s32 act_braking(struct MarioState *m) {
         return check_common_action_exits(m);
     }
 
-    if (apply_slope_decel(m, 2.0f)) {
+    if (apply_slope_decel(m, zac_physics_enabled() ? 1.5f : 2.0f)) {
         return set_mario_action(m, ACT_BRAKING_STOP, 0);
     }
 

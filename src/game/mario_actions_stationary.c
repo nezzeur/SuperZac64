@@ -17,6 +17,7 @@
 #include "sound_init.h"
 #include "surface_terrains.h"
 #include "thread6.h"
+#include "zac_physics.h"
 #include "zac_shockwave.h"
 
 s32 check_common_idle_cancels(struct MarioState *m) {
@@ -563,7 +564,8 @@ s32 act_crouching(struct MarioState *m) {
     }
 
     if (m->input & INPUT_B_PRESSED) {
-        return set_mario_action(m, ACT_PUNCHING, 9);
+        return zac_physics_enabled() ? set_mario_action(m, ACT_ZAC_CHARGE, 0)
+                                     : set_mario_action(m, ACT_PUNCHING, 9);
     }
 
     stationary_ground_step(m);
@@ -1149,6 +1151,7 @@ s32 mario_execute_stationary_action(struct MarioState *m) {
         case ACT_COUGHING:                sp24 = act_coughing(m);                         break;
         case ACT_SHIVERING:               sp24 = act_shivering(m);                        break;
         case ACT_CROUCHING:               sp24 = act_crouching(m);                        break;
+        case ACT_ZAC_CHARGE:              sp24 = act_zac_charge(m);                       break;
         case ACT_START_CROUCHING:         sp24 = act_start_crouching(m);                  break;
         case ACT_STOP_CROUCHING:          sp24 = act_stop_crouching(m);                   break;
         case ACT_START_CRAWLING:          sp24 = act_start_crawling(m);                   break;

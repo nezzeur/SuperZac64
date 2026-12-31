@@ -8,6 +8,7 @@
 #include "game_init.h"
 #include "interaction.h"
 #include "mario_step.h"
+#include "zac_physics.h"
 
 static s16 sMovingSandSpeeds[] = { 12, 8, 4, 0 };
 
@@ -573,7 +574,7 @@ void apply_gravity(struct MarioState *m) {
             }
         }
     } else {
-        m->vel[1] -= 4.0f;
+        m->vel[1] -= zac_gravity(m);
         if (m->vel[1] < -75.0f) {
             m->vel[1] = -75.0f;
         }

@@ -10,6 +10,7 @@
 #include "audio_defines.h"
 #include "engine/math_util.h"
 #include "thread6.h"
+#include "zac_physics.h"
 
 /**
  * Used by act_punching() to determine Mario's forward velocity during each
@@ -169,6 +170,7 @@ s32 act_punching(struct MarioState *m) {
     }
 
     mario_update_punch_sequence(m);
+    zac_stretch_punch(m);
     perform_ground_step(m);
     return FALSE;
 }

@@ -83,15 +83,12 @@ static void shockwave_hit_object(struct Object *obj, s16 angleFromMario) {
     obj->oInteractStatus = attack | INT_STATUS_INTERACTED | INT_STATUS_WAS_ATTACKED;
 }
 
-void zac_spawn_shockwave(struct MarioState *m, u32 bouncesDone) {
+/**
+ * Hits the enemies around Zac, or only those at less than maxAngle from where he faces.
+ */
+static void hit_enemies_around(struct MarioState *m, f32 radius, s32 maxAngle, s32 isPunch) {
     static const s8 sTargetLists[] = { OBJ_LIST_DESTRUCTIVE, OBJ_LIST_GENACTOR, OBJ_LIST_PUSHABLE };
-    f32 radius = sShockwaveRadii[MIN(bouncesDone, ZAC_NUM_BOUNCES)];
     u32 i;
-
-    vec3f_copy(sRingPos, m->pos);
-    vec3f_set(sRingNormal, m->floor->normal.x, m->floor->normal.y, m->floor->normal.z);
-    sRingRadius = radius;
-    sRingStart = gAreaUpdateCounter;
 
     for (i = 0; i < ARRAY_COUNT(sTargetLists); i++) {
         struct Object *list = (struct Object *) &gObjectLists[sTargetLists[i]];
@@ -102,17 +99,36 @@ void zac_spawn_shockwave(struct MarioState *m, u32 bouncesDone) {
             f32 dy = obj->oPosY - m->pos[1];
             f32 dz = obj->oPosZ - m->pos[2];
             f32 reach = radius + obj->hitboxRadius;
+            s16 yaw = atan2s(dz, dx);
+            s16 yawFromFacing = yaw - m->faceAngle[1];
 
             if (obj->activeFlags != ACTIVE_FLAG_DEACTIVATED
                 && !(obj->activeFlags & (ACTIVE_FLAG_FAR_AWAY | ACTIVE_FLAG_IN_DIFFERENT_ROOM))
                 && obj->oIntangibleTimer == 0 && obj != m->heldObj
                 && !(obj->oInteractStatus & INT_STATUS_INTERACTED)
-                && dx * dx + dz * dz < reach * reach && dy > -200.0f && dy < 200.0f) {
-                shockwave_hit_object(obj, atan2s(dz, dx));
+                && dx * dx + dz * dz < reach * reach && dy > -200.0f && dy < 200.0f
+                && yawFromFacing >= -maxAngle && yawFromFacing <= maxAngle
+                // Punching a bob-omb from afar would make it hard to grab.
+                && !(isPunch && obj->oInteractType == INTERACT_GRABBABLE)) {
+                shockwave_hit_object(obj, yaw);
             }
             obj = (struct Object *) obj->header.next;
         }
     }
+}
+
+void zac_hit_enemies_in_front(struct MarioState *m, f32 reach, s16 maxAngle) {
+    hit_enemies_around(m, reach, maxAngle, TRUE);
+}
+
+void zac_spawn_shockwave(struct MarioState *m, u32 bouncesDone) {
+    f32 radius = sShockwaveRadii[MIN(bouncesDone, ZAC_NUM_BOUNCES)];
+
+    vec3f_copy(sRingPos, m->pos);
+    vec3f_set(sRingNormal, m->floor->normal.x, m->floor->normal.y, m->floor->normal.z);
+    sRingRadius = radius;
+    sRingStart = gAreaUpdateCounter;
+    hit_enemies_around(m, radius, 0x8000, FALSE);
 }
 
 /**

@@ -12,7 +12,19 @@ Un mod de Super Mario 64 pour PC et navigateur, où **tout le monde est Zac**.
 
 Les noms sont changés dans les textes anglais, français et allemands.
 
-La charge au sol change aussi : Zac s'écrase comme du slime, rebondit et envoie une onde de choc.
+## Les pouvoirs de Zac
+
+Zac est fait de slime, donc il ne bouge pas comme Mario.
+
+| Pouvoir | Comment faire | Effet |
+| --- | --- | --- |
+| **Fronde élastique** | Accroupi, garde `E` appuyé, vise, puis relâche | Il se catapulte au loin et rebondit à l'arrivée |
+| **Ventouse** | Saute contre un mur | Il s'y colle, puis glisse. `Espace` pour repartir, `Ctrl` pour lâcher |
+| **Bras élastiques** | `E` | Il frappe presque deux fois plus loin |
+| **Trampoline** | Tombe de haut en gardant `Espace` | Il rebondit, sans jamais se blesser |
+| **Charge au sol** | `Espace` puis `Ctrl` en l'air | Il s'écrase, rebondit et envoie une onde de choc |
+
+Il démarre et tourne plus lourdement, mais court plus vite et flotte un peu en sautant. Son corps s'étire, s'écrase et tremble comme de la gelée.
 
 ## Commandes
 
@@ -100,6 +112,7 @@ Le résultat est dans `build/us_web`. Il contient des données de ta ROM : garde
 | Fichiers | Contenu |
 | --- | --- |
 | `src/game/zac_model.c`, `actors/mario/zac_data.inc.c` | Zac |
+| `src/game/zac_physics.c`, `src/game/zac_shockwave.c` | Ses pouvoirs et sa physique |
 | `src/game/zac_peach_model.c`, `actors/peach/` | Zaquette |
 | `src/game/zac_bowser_model.c`, `actors/bowser/` | Bowzac |
 | `sound/custom_samples/` | Les voix |

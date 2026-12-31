@@ -12,6 +12,7 @@
 #include "level_update.h"
 #include "mario.h"
 #include "mario_step.h"
+#include "zac_physics.h"
 #include "zac_shockwave.h"
 #include "save_file.h"
 #include "thread6.h"
@@ -80,6 +81,10 @@ s32 check_fall_damage(struct MarioState *m, u32 hardFallAction) {
     }
 
 #pragma GCC diagnostic pop
+
+    if (zac_physics_enabled()) {
+        return FALSE; // goo does not break
+    }
 
     if (m->action != ACT_TWIRLING && m->floor->type != SURFACE_BURNING) {
         if (m->vel[1] < -55.0f) {
@@ -187,6 +192,9 @@ void update_air_with_turn(struct MarioState *m) {
 
     if (!check_horizontal_wind(m)) {
         dragThreshold = m->action == ACT_LONG_JUMP ? 48.0f : 32.0f;
+        if (zac_physics_enabled()) {
+            dragThreshold += 5.0f;
+        }
         m->forwardVel = approach_f32(m->forwardVel, 0.0f, 0.35f, 0.35f);
 
         if (m->input & INPUT_NONZERO_ANALOG) {
@@ -218,6 +226,9 @@ void update_air_without_turn(struct MarioState *m) {
 
     if (!check_horizontal_wind(m)) {
         dragThreshold = m->action == ACT_LONG_JUMP ? 48.0f : 32.0f;
+        if (zac_physics_enabled()) {
+            dragThreshold += 5.0f;
+        }
         m->forwardVel = approach_f32(m->forwardVel, 0.0f, 0.35f, 0.35f);
 
         if (m->input & INPUT_NONZERO_ANALOG) {
@@ -377,7 +388,8 @@ u32 common_air_action_step(struct MarioState *m, u32 landAction, s32 animation, 
             break;
 
         case AIR_STEP_LANDED:
-            if (!check_fall_damage_or_get_stuck(m, ACT_HARD_BACKWARD_GROUND_KB)) {
+            if (!check_fall_damage_or_get_stuck(m, ACT_HARD_BACKWARD_GROUND_KB)
+                && !zac_try_landing_bounce(m, landAction)) {
                 set_mario_action(m, landAction, 0);
             }
             break;
@@ -385,7 +397,7 @@ u32 common_air_action_step(struct MarioState *m, u32 landAction, s32 animation, 
         case AIR_STEP_HIT_WALL:
             set_mario_animation(m, animation);
 
-            if (m->forwardVel > 16.0f) {
+            if (m->forwardVel > 16.0f && !zac_try_stick_to_wall(m)) {
                 queue_rumble_data(5, 40);
                 mario_bonk_reflection(m, FALSE);
                 m->faceAngle[1] += 0x8000;
@@ -416,7 +428,7 @@ u32 common_air_action_step(struct MarioState *m, u32 landAction, s32 animation, 
                         return set_mario_action(m, ACT_SOFT_BONK, 0);
                     }
                 }
-            } else {
+            } else if (m->action != ACT_ZAC_WALL_STICK) {
                 mario_set_forward_vel(m, 0.0f);
             }
             break;
@@ -2167,6 +2179,8 @@ s32 mario_execute_airborne_action(struct MarioState *m) {
         case ACT_RIDING_SHELL_FALL:    cancel = act_riding_shell_air(m);     break;
         case ACT_DIVE:                 cancel = act_dive(m);                 break;
         case ACT_ZAC_BOUNCE:           cancel = act_zac_bounce(m);           break;
+        case ACT_ZAC_SLINGSHOT:        cancel = act_zac_slingshot(m);        break;
+        case ACT_ZAC_WALL_STICK:       cancel = act_zac_wall_stick(m);       break;
         case ACT_AIR_THROW:            cancel = act_air_throw(m);            break;
         case ACT_BACKWARD_AIR_KB:      cancel = act_backward_air_kb(m);      break;
         case ACT_FORWARD_AIR_KB:       cancel = act_forward_air_kb(m);       break;
