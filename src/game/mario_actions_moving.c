@@ -455,7 +455,7 @@ void update_walking_speed(struct MarioState *m) {
     // Zac is heavier to start and to turn, but ends up faster.
     if (zac_physics_enabled()) {
         targetSpeed *= 1.18f;
-        turnSpeed = 0x680;
+        turnSpeed = zac_keyboard_steering() ? 0x1C00 : 0x680;
         acceleration = 0.95f;
         accelerationDivisor = 60.0f;
     }
@@ -1004,7 +1004,7 @@ s32 act_turning_around(struct MarioState *m) {
         return set_mario_action(m, ACT_WALKING, 0);
     }
 
-    if (apply_slope_decel(m, zac_physics_enabled() ? 1.5f : 2.0f)) {
+    if (apply_slope_decel(m, zac_keyboard_steering() ? 4.0f : zac_physics_enabled() ? 1.5f : 2.0f)) {
         return begin_walking_action(m, 8.0f, ACT_FINISH_TURNING_AROUND, 0);
     }
 

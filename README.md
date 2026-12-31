@@ -35,8 +35,10 @@ Il démarre et tourne plus lourdement, mais court plus vite et flotte un peu en 
 | Frapper, attraper | `E` | B |
 | S'accroupir | `Ctrl` gauche | Z |
 | Charge au sol | `Espace` puis `Ctrl` gauche en l'air | A puis Z |
-| Caméra | Flèches | Boutons C |
+| Tourner la caméra | Flèches | Boutons C |
 | Pause | `Échap` ou `Entrée` | Start |
+
+La caméra ne tourne que quand tu la tournes, donc `Q` et `D` vont droit sur les côtés. Pour retrouver la caméra d'origine, qui tourne toute seule, coupe la caméra libre dans Options > Camera.
 
 Les touches se changent dans le menu Options du jeu. Sur un clavier QWERTY, les déplacements sont sur `W` `A` `S` `D`.
 

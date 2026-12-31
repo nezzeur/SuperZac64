@@ -85,8 +85,8 @@ unsigned int configCameraPan     = 0;
 unsigned int configCameraDegrade = 10; // 0 - 100%
 bool         configCameraInvertX = true;
 bool         configCameraInvertY = false;
-bool         configEnableCamera  = false;
-bool         configCameraAnalog  = true;
+bool         configEnableCamera  = true;
+bool         configCameraAnalog  = false;
 bool         configCameraMouse   = false;
 #endif
 bool         configSkipIntro     = 0;
@@ -127,8 +127,9 @@ static const struct ConfigOption options[] = {
     {.name = "precache",             .type = CONFIG_TYPE_BOOL, .boolValue = &configPrecacheRes},
     #endif
     #ifdef BETTERCAMERA
-    {.name = "bettercam_enable",     .type = CONFIG_TYPE_BOOL, .boolValue = &configEnableCamera},
-    {.name = "bettercam_analog",     .type = CONFIG_TYPE_BOOL, .boolValue = &configCameraAnalog},
+    // Not named bettercam_*, so that files saved with the old defaults get the new ones.
+    {.name = "freecam_enable",       .type = CONFIG_TYPE_BOOL, .boolValue = &configEnableCamera},
+    {.name = "freecam_analog",       .type = CONFIG_TYPE_BOOL, .boolValue = &configCameraAnalog},
     {.name = "bettercam_mouse_look", .type = CONFIG_TYPE_BOOL, .boolValue = &configCameraMouse},
     {.name = "bettercam_invertx",    .type = CONFIG_TYPE_BOOL, .boolValue = &configCameraInvertX},
     {.name = "bettercam_inverty",    .type = CONFIG_TYPE_BOOL, .boolValue = &configCameraInvertY},

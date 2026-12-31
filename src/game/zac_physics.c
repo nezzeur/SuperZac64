@@ -9,6 +9,7 @@
 #include "mario.h"
 #include "mario_actions_airborne.h"
 #include "mario_step.h"
+#include "pc/controller/controller_keyboard.h"
 #include "surface_terrains.h"
 #include "zac_physics.h"
 #include "zac_shockwave.h"
@@ -35,6 +36,13 @@ static f32 sHeightVel = 0.0f;
 
 s32 zac_physics_enabled(void) {
     return gCurrDemoInput == NULL;
+}
+
+/**
+ * Keys only know 8 directions, so with them he turns at once instead of in a curve.
+ */
+s32 zac_keyboard_steering(void) {
+    return zac_physics_enabled() && keyboard_is_steering();
 }
 
 f32 zac_gravity(struct MarioState *m) {

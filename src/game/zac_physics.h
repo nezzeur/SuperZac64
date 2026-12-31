@@ -15,6 +15,7 @@ extern struct ZacGoo gZacGoo;
 
 // The demos of the title screen were recorded with the physics of Mario.
 s32 zac_physics_enabled(void);
+s32 zac_keyboard_steering(void);
 
 f32 zac_gravity(struct MarioState *m);
 s32 zac_try_landing_bounce(struct MarioState *m, u32 landAction);

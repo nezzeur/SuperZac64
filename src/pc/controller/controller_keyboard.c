@@ -99,6 +99,10 @@ static void keyboard_read(OSContPad *pad) {
         pad->stick_y = 127;
 }
 
+bool keyboard_is_steering(void) {
+    return (keyboard_buttons_down & (STICK_XMASK | STICK_YMASK)) != 0;
+}
+
 static u32 keyboard_rawkey(void) {
     const u32 ret = keyboard_lastkey;
     keyboard_lastkey = VK_INVALID;
